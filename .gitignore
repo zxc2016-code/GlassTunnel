@@ -1,0 +1,53 @@
+# ============================================================
+# 只发布本项目：工作区里还放着 MSI Afterburner 原版文件，
+# 用“先全部忽略、再白名单”的方式，避免把第三方程序/本地缓存提交上去。
+# ============================================================
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/GlassMonitor.sln
+!/Directory.Build.props
+!/global.json
+!/build.ps1
+
+!/src/
+!/docs/
+!/tools/
+
+# 构建产物
+bin/
+obj/
+artifacts/
+publish/
+src/**/bin/
+src/**/obj/
+tools/**/bin/
+tools/**/obj/
+
+# 本地开发环境（SDK / NuGet 缓存）
+.tools/
+
+# 本地运行数据 / 日志
+logs/
+*.log
+settings.json
+gametime.json
+telemetry-cache.jsonl
+GlassMonitorData/
+
+# 宣传片尚未正式发布，先不进公开仓库
+tools/promo/
+docs/PROMO.md
+*.mp4
+
+# 压缩包 / 包缓存
+*.nupkg
+*.zip
+
+# IDE / 系统
+.vs/
+*.user
+*.suo
+.DS_Store
+Thumbs.db

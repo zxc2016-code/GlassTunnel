@@ -1,0 +1,147 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============ Palette ============ -->
+    <Color x:Key="AccentCyan">#5EE7FF</Color>
+    <Color x:Key="AccentViolet">#A78BFA</Color>
+    <Color x:Key="AccentGreen">#5EF2B0</Color>
+    <Color x:Key="AccentAmber">#FFC46B</Color>
+    <Color x:Key="AccentRed">#FF6B81</Color>
+
+    <SolidColorBrush x:Key="AccentCyanBrush" Color="{StaticResource AccentCyan}" />
+    <SolidColorBrush x:Key="AccentVioletBrush" Color="{StaticResource AccentViolet}" />
+    <SolidColorBrush x:Key="AccentGreenBrush" Color="{StaticResource AccentGreen}" />
+    <SolidColorBrush x:Key="AccentAmberBrush" Color="{StaticResource AccentAmber}" />
+    <SolidColorBrush x:Key="AccentRedBrush" Color="{StaticResource AccentRed}" />
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F4F8FF" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A8B6CC" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#6C7B92" />
+    <SolidColorBrush x:Key="TextDisabledBrush" Color="#4D5A70" />
+
+    <SolidColorBrush x:Key="SuccessBrush" Color="#5EF2B0" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#FFC46B" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#FF6B81" />
+
+    <SolidColorBrush x:Key="HairlineBrush" Color="#1AFFFFFF" />
+    <SolidColorBrush x:Key="ChipBrush" Color="#12FFFFFF" />
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#1FFFFFFF" />
+
+    <!-- ============ Glass surfaces ============ -->
+    <LinearGradientBrush x:Key="WindowTintBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#E00B1019" Offset="0" />
+        <GradientStop Color="#D4070B12" Offset="0.48" />
+        <GradientStop Color="#E8080B12" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassCardBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1CFFFFFF" Offset="0" />
+        <GradientStop Color="#0BFFFFFF" Offset="0.45" />
+        <GradientStop Color="#13FFFFFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassCardDeepBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#120E1622" Offset="0" />
+        <GradientStop Color="#0A070B12" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="CyanGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#39C9FF" Offset="0" />
+        <GradientStop Color="#7CF2FF" Offset="0.55" />
+        <GradientStop Color="#B6FBFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="VioletGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#7C6BFF" Offset="0" />
+        <GradientStop Color="#B79BFF" Offset="0.55" />
+        <GradientStop Color="#E0D4FF" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GreenGradient" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#2FD79A" Offset="0" />
+        <GradientStop Color="#6BF7C4" Offset="0.6" />
+        <GradientStop Color="#B6FFE5" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="LogoGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#5EE7FF" Offset="0" />
+        <GradientStop Color="#6EA8FF" Offset="0.5" />
+        <GradientStop Color="#A78BFA" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="TopHighlightBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#00FFFFFF" Offset="0" />
+        <GradientStop Color="#55FFFFFF" Offset="0.5" />
+        <GradientStop Color="#00FFFFFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- ============ Typography ============ -->
+    <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="TextFont">Segoe UI Variable Text, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="NumberFont">Bahnschrift, Segoe UI</FontFamily>
+    <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
+    <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <Style x:Key="PageTitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+        <Setter Property="FontSize" Value="27" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+    </Style>
+
+    <Style x:Key="SectionTitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+    </Style>
+
+    <Style x:Key="Caption" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource TextFont}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+    </Style>
+
+    <Style x:Key="MutedCaption" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource TextFont}" />
+        <Setter Property="FontSize" Value="10" />
+        <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+    </Style>
+
+    <Style x:Key="MonoLabel" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+        <Setter Property="FontSize" Value="9" />
+        <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+    </Style>
+
+    <Style x:Key="MetricValue" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource NumberFont}" />
+        <Setter Property="FontSize" Value="54" />
+        <Setter Property="FontWeight" Value="Light" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="LineHeight" Value="58" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+    </Style>
+
+    <Style x:Key="MetricUnit" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource TextFont}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="Margin" Value="7,0,0,11" />
+    </Style>
+
+    <Style x:Key="MetricFooterLabel" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource TextFont}" />
+        <Setter Property="FontSize" Value="10" />
+        <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+    </Style>
+
+    <Style x:Key="MetricFooterValue" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+    </Style>
+
+</ResourceDictionary>
