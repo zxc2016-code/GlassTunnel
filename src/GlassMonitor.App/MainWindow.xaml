@@ -11,7 +11,7 @@
         MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Height}"
         WindowStyle="None"
         ResizeMode="CanResize"
-        AllowsTransparency="False"
+        AllowsTransparency="True"
         Background="Transparent"
         WindowStartupLocation="CenterScreen"
         UseLayoutRounding="True"
@@ -27,7 +27,13 @@
                       UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
 
-    <Grid x:Name="RootGrid" Background="Transparent">
+    <Grid x:Name="RootGrid" Background="#E6070B12">
+
+        <!-- 真实玻璃底：窗口背后的桌面截图 + 高斯模糊，移动/缩放后刷新 -->
+        <Image x:Name="GlassBackdropImage"
+               Stretch="UniformToFill"
+               IsHitTestVisible="False"
+               Opacity="0.96" />
 
         <!-- 背景光晕：只做视觉氛围，不参与命中测试 -->
         <Canvas IsHitTestVisible="False" ClipToBounds="True">
@@ -71,6 +77,27 @@
                 BorderBrush="#14FFFFFF"
                 BorderThickness="1"
                 CornerRadius="18" />
+
+        <!-- 真实液态玻璃的表层：细微噪点 + 左上高光 + 边缘折射高光 -->
+        <Border CornerRadius="18" IsHitTestVisible="False" Opacity="0.055">
+            <Border.Background>
+                <ImageBrush ImageSource="/Assets/glass-noise.png"
+                            TileMode="Tile"
+                            Viewport="0,0,192,192"
+                            ViewportUnits="Absolute" />
+            </Border.Background>
+        </Border>
+
+        <Border CornerRadius="18" IsHitTestVisible="False">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0.65,1">
+                    <GradientStop Color="#26FFFFFF" Offset="0" />
+                    <GradientStop Color="#08FFFFFF" Offset="0.32" />
+                    <GradientStop Color="#00FFFFFF" Offset="0.55" />
+                    <GradientStop Color="#0AFFFFFF" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+        </Border>
 
         <!-- 主题亮度近似层：只压暗/提亮玻璃背景，不覆盖文字内容。 -->
         <Border x:Name="BrightnessLayer" Background="Black" Opacity="0" IsHitTestVisible="False" />

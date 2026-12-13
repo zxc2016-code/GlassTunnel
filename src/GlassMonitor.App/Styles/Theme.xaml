@@ -28,10 +28,11 @@
     <SolidColorBrush x:Key="CardBorderBrush" Color="#1FFFFFFF" />
 
     <!-- ============ Glass surfaces ============ -->
+    <!-- 低不透明度着色层：真正的模糊来自 DWM Acrylic，这里只压一点暗保证文字可读。 -->
     <LinearGradientBrush x:Key="WindowTintBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#E00B1019" Offset="0" />
-        <GradientStop Color="#D4070B12" Offset="0.48" />
-        <GradientStop Color="#E8080B12" Offset="1" />
+        <GradientStop Color="#990B1019" Offset="0" />
+        <GradientStop Color="#80070B12" Offset="0.48" />
+        <GradientStop Color="#A6080B12" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="GlassCardBrush" StartPoint="0,0" EndPoint="1,1">

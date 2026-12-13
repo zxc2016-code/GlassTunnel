@@ -28,6 +28,7 @@ public partial class MainWindow : Window
     private PluginsWindow? _pluginsWindow;
     private SelfTestWindow? _selfTestWindow;
     private GamesWindow? _gamesWindow;
+    private GlassBackdrop? _glassBackdrop;
     private HotkeyService? _hotkeys;
     private bool _disposed;
     private bool _allowClose;
@@ -150,6 +151,10 @@ public partial class MainWindow : Window
 
             await _viewModel.StartAsync();
             ApplyTheme();
+
+            _glassBackdrop = new GlassBackdrop(this, GlassBackdropImage);
+            _glassBackdrop.Refresh();
+
             _hudManager.Refresh();
             UpdateHudToggleUi();
             RefreshPresetCombo();
@@ -671,9 +676,9 @@ public partial class MainWindow : Window
             BrightnessLayer.Background = brightness < 100 ? Brushes.Black : Brushes.White;
             BrightnessLayer.Opacity = Math.Min(0.35, Math.Abs(brightness - 100) / 100.0 * 0.35);
 
-            // DWM 的磨砂强度由系统控制；这里用背景色不透明度近似“磨砂/通透”观感。
+            // DWM Acrylic 负责真实模糊；着色层只做轻微压暗，强度越高越不透明。
             var blur = Math.Clamp(theme.BlurStrength, 0, 100);
-            WindowTintLayer.Opacity = 0.58 + blur / 100.0 * 0.42;
+            WindowTintLayer.Opacity = 0.78 + blur / 100.0 * 0.18;
         }
         catch
         {

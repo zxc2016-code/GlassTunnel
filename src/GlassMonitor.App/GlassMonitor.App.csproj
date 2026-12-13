@@ -24,6 +24,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\glass-noise.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\GlassMonitor.Core\GlassMonitor.Core.csproj" />
     <ProjectReference Include="..\GlassMonitor.Providers\GlassMonitor.Providers.csproj" />
   </ItemGroup>
