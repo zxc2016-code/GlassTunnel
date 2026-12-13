@@ -35,6 +35,18 @@ public partial class SettingsWindow : Window
         Closing += OnClosing;
     }
 
+    private void RelaunchAsAdmin_Click(object sender, RoutedEventArgs e)
+    {
+        if (!ElevationService.RelaunchAsAdmin())
+        {
+            MessageBox.Show(
+                "未能以管理员身份重启（可能取消了 UAC 或系统策略禁止提权）。\n当前实例继续以标准权限运行。",
+                "GlassTunnel",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+    }
+
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName is nameof(SettingsViewModel.SelectedPreset)

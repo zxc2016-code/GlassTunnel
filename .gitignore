@@ -6,11 +6,19 @@
 !/.gitignore
 !/README.md
 !/LICENSE
+!/SECURITY.md
+!/CHANGELOG.md
+!/CONTRIBUTING.md
+!/THIRD-PARTY-NOTICES.md
+!/.editorconfig
 !/GlassMonitor.sln
 !/Directory.Build.props
 !/global.json
 !/build.ps1
+!/publish.ps1
 
+!/.github/
+!/installer/
 !/src/
 !/docs/
 !/tools/

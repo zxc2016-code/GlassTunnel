@@ -1052,7 +1052,12 @@
                                                   Style="{StaticResource SettingsComboBox}" />
                                     </StackPanel>
                                     <TextBlock Text="{Binding Main.AdminText}" Foreground="{StaticResource AccentAmberBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
-                                    <TextBlock Text="{Binding Main.ProviderSummary}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Main.ProviderSummary}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                    <Button Content="以管理员重启" Click="RelaunchAsAdmin_Click"
+                                            Padding="12,5" FontSize="10" Cursor="Hand"
+                                            Foreground="{StaticResource TextPrimaryBrush}"
+                                            Background="#1F5EE7FF" BorderBrush="#3D5EE7FF" BorderThickness="1"
+                                            VerticalAlignment="Center" />
                                 </WrapPanel>
                                 <TextBlock Text="CPU 温度/主板风扇需要完整管理员令牌和 LHM 内核驱动；程序不会因为权限不足而崩溃。"
                                            FontSize="9" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" />

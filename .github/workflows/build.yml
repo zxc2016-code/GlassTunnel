@@ -1,0 +1,37 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore GlassMonitor.sln
+
+      - name: Build
+        run: dotnet build GlassMonitor.sln -c Release --no-restore -m:1 -p:MSBuildEnableWorkloadResolver=false
+
+      - name: Probe self test (non-blocking, hardware dependent)
+        continue-on-error: true
+        run: tools/GlassMonitor.Probe/bin/Release/net10.0/GlassMonitor.Probe.exe --phase2test
+
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: GlassTunnel-win-x64
+          path: |
+            src/GlassMonitor.App/bin/Release/net10.0-windows/GlassTunnel.exe
+            src/GlassMonitor.App/bin/Release/net10.0-windows/GlassTunnel.dll
+          if-no-files-found: warn

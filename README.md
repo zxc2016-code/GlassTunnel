@@ -1,12 +1,24 @@
 # GlassTunnel
-（版项目是一个用ai改的MSI Afterburner 微星小飞机）
+
+> 一个用 AI 辅助开发、致敬 MSI Afterburner 思路的开源只读 Windows 游戏工具箱。
 > **只读 Windows 游戏工具箱**：液态玻璃硬件监控 HUD、Minecraft 工具箱、局域网组网、下载器、插件系统。
 > A read-only Windows game toolbox — hardware HUD, Minecraft tools, LAN tunneling, downloader and plugins.
 
-![总览](docs/images/overview.png) 
+![总览](docs/images/overview.png)
 
 > **只读声明**：本项目不包含、也不会加入超频、电压修改、功耗墙、风扇强制调速等硬件写入功能。
 > 所有监控调用 NVML / LibreHardwareMonitor / Win32 / ETW 的**读取**接口；不做游戏作弊、内存修改、网络攻击或破解。
+
+## 下载
+
+| 渠道 | 链接 |
+|---|---|
+| GitHub Release | <https://github.com/zxc2016-code/GlassTunnel/releases> |
+| 蓝奏云 | <https://wwaxy.lanzoum.com/idv1S4jk2nsh>（密码 `da47`） |
+| 宣传片（B 站） | <https://www.bilibili.com/video/BV16LCkz5ETr> |
+
+- 免安装 ZIP：解压后运行 `GlassTunnel.exe`；框架依赖包需要 **.NET 10 Desktop Runtime**。
+- 标准权限即可启动；CPU 温度 / ETW 帧率需要管理员，可在“设置 → 语言与权限”里一键“以管理员重启”。
 
 ---
 
@@ -103,10 +115,17 @@ dotnet run --project src/GlassMonitor.App
 发布便携版：
 
 ```powershell
+# 框架依赖（体积小，用户需装 .NET 10 Desktop Runtime）
 dotnet publish src/GlassMonitor.App -c Release -r win-x64 --self-contained false -o artifacts/GlassTunnel
+
+# 自包含便携版（不依赖用户装 .NET，体积大）
+dotnet publish src/GlassMonitor.App -c Release -r win-x64 --self-contained true -o artifacts/GlassTunnel-portable
 ```
 
+也可以直接运行仓库根目录的 `publish.ps1`，会同时生成两种 ZIP、SHA256 和 Inno Setup 安装包输入目录。
+
 > CPU 温度/风扇依赖 LibreHardwareMonitor 内核驱动，需要**管理员权限**；部分机器受 HVCI/驱动阻止列表/安全软件影响会显示 `N/A`。
+> 程序默认以标准权限启动；需要温度/ETW 时在设置里点“以管理员重启”，不会一启动就弹 UAC。
 > 游戏内 HUD 需要“启用覆盖层”，默认关闭；更安全的替代是“桌面预览”。
 
 ## 测试
@@ -133,13 +152,36 @@ tools/GlassMonitor.Probe/bin/Debug/net10.0/GlassMonitor.Probe.exe --tunneltest  
 - **插件**为配置化方案；若将来支持脚本，只能进程级隔离 + 白名单 API，仍非完全安全边界。
 - 音频/WMI/电池/CPU 温度依赖具体硬件与权限；沙箱环境可能不可用。
 
+## 常见问题
+
+**Q：为什么 CPU 温度显示 `N/A`？**
+A：CPU 温度/风扇需要 LibreHardwareMonitor 内核驱动和管理员令牌；HVCI、驱动阻止列表、安全软件、远程会话都可能拦截。GPU 温度走 NVML，通常不需要管理员。
+
+**Q：为什么一启动没有 UAC？**
+A：默认标准权限启动。需要 CPU 温度/ETW 时，打开“设置 → 语言与权限 → 以管理员重启”；只做 GPU/内存/网络/HUD 时不需要提权。
+
+**Q：游戏里看不到 HUD？**
+A：HUD 是普通置顶透明窗，不支持独占全屏。请把游戏改成“无边框窗口/窗口化”；反作弊环境请用“桌面预览”并关闭覆盖层。
+
+**Q：组网隧道为什么游戏里搜不到房间？**
+A：GlassTunnel 是应用层星型转发，不是 TUN/TAP 虚拟网卡。需要游戏支持手动填写联机地址/端口，或由房主在游戏内开放到本机端口。
+
+**Q：杀毒软件报毒？**
+A：程序会读取硬件传感器、使用 Raw Input、创建置顶窗口，可能被启发式误报；项目开源，可自行编译。发布包暂未做代码签名，Windows SmartScreen 可能提示“未知发布者”。
+
+**Q：配置和数据在哪里？**
+A：`%LOCALAPPDATA%\GlassTunnel`；不可写时回退到程序目录 `GlassTunnelData` 或 `%TEMP%\GlassTunnel`。删除该目录即可恢复默认。
+
 ## 路线图
 
+- [x] 真实液态玻璃（桌面采样 + 高斯模糊，而非系统 Acrylic）
+- [x] 标准权限启动 + 按需提权
+- [x] GitHub Actions 构建、Issue/PR 模板、发布脚本与安装包脚本
 - [ ] 云母噪点纹理、更多玻璃预设
 - [ ] GlassTunnel TCP/UDP 转发规则与拓扑视图
 - [ ] 插件脚本沙箱（进程级）
 - [ ] 更多游戏识别库与本地化
-- [ ] 安装包与自动更新
+- [ ] 自动更新与代码签名
 
 ## 贡献
 

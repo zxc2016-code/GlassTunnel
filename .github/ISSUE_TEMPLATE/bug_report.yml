@@ -1,0 +1,54 @@
+name: Bug report
+description: 报告可复现的问题（请勿包含隐私数据）
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请先确认使用的是最新 Release，并尽量提供日志与硬件信息。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 现象
+      description: 发生了什么？持续多久？是否必现？
+      placeholder: 打开 HUD 后……
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 启动 GlassTunnel.exe
+        2. 打开……
+        3. 观察……
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 下载渠道
+      placeholder: Beta 1.0 / GitHub Release
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: 系统与硬件
+      placeholder: Windows 11 26200 · i5-9600KF · GTX 1650 · 16GB
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 截图
+      description: 可附上“调试日志”导出的文本或截图（注意遮挡用户名/路径）。
+      render: text
+  - type: checkboxes
+    id: read-only
+    attributes:
+      label: 只读边界
+      options:
+        - label: 我确认问题不涉及超频、电压、功耗墙、风扇强制调速或游戏作弊
+          required: true

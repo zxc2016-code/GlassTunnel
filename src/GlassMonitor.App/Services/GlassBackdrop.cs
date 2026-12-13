@@ -1,6 +1,8 @@
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
@@ -9,12 +11,15 @@ using System.Windows.Threading;
 namespace GlassMonitor.App.Services;
 
 /// <summary>
-/// 【真实液态玻璃】在窗口不可见的一瞬间抓取窗口背后的桌面，做高斯模糊后作为玻璃背景。
-/// Windows 11 26200 已禁用 WPF 分层窗口的 DWM Acrylic，因此用“桌面采样 + 模糊”得到
-/// 真实、可更新的磨砂背景；移动/缩放窗口后自动刷新。
+/// 【真实液态玻璃】抓取窗口背后的桌面，做高斯模糊后作为玻璃背景。
+/// Windows 11 26200 已禁用 WPF 分层窗口的 DWM Acrylic，因此用“桌面采样 + 模糊”。
+/// 采样时通过 WDA_EXCLUDEFROMCAPTURE 把本窗口排除在屏幕捕获之外，避免闪烁；
+/// 捕获分辨率减半再模糊，降低 GPU 开销。
 /// </summary>
 internal sealed class GlassBackdrop
 {
+    private const uint WdaExcludeFromCapture = 0x11;
+
     private readonly Window _window;
     private readonly Image _target;
     private readonly DispatcherTimer _debounce;
@@ -24,10 +29,10 @@ internal sealed class GlassBackdrop
     {
         _window = window;
         _target = target;
-        _target.Effect = new BlurEffect { Radius = 34, KernelType = KernelType.Gaussian };
+        _target.Effect = new BlurEffect { Radius = 18, KernelType = KernelType.Gaussian };
         _target.Stretch = Stretch.UniformToFill;
 
-        _debounce = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(220) };
+        _debounce = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(260) };
         _debounce.Tick += (_, _) =>
         {
             _debounce.Stop();
@@ -37,22 +42,30 @@ internal sealed class GlassBackdrop
         window.LocationChanged += (_, _) => Queue();
         window.SizeChanged += (_, _) => Queue();
         window.StateChanged += (_, _) => Queue();
+        window.Activated += (_, _) => Queue();
     }
 
     public void Refresh()
     {
-        if (_capturing || !_window.IsLoaded || _window.ActualWidth < 2 || _window.ActualHeight < 2)
+        if (_capturing || !_window.IsLoaded || !_window.IsVisible ||
+            _window.ActualWidth < 2 || _window.ActualHeight < 2)
         {
             return;
         }
 
         _capturing = true;
+        var handle = new WindowInteropHelper(_window).Handle;
+        var excluded = handle != IntPtr.Zero && SetWindowDisplayAffinity(handle, WdaExcludeFromCapture);
         var previous = _window.Opacity;
+
         try
         {
-            // 让窗口暂时不可见，截到的就是它背后的真实桌面，而不是它自己。
-            _window.Opacity = 0;
-            _window.Dispatcher.Invoke(() => { }, DispatcherPriority.Render);
+            if (!excluded)
+            {
+                // 老系统不支持捕获排除：退回“瞬间透明”采样。
+                _window.Opacity = 0;
+                _window.Dispatcher.Invoke(() => { }, DispatcherPriority.Render);
+            }
 
             var bitmap = Capture();
             if (bitmap is not null)
@@ -66,14 +79,22 @@ internal sealed class GlassBackdrop
         }
         finally
         {
-            _window.Opacity = previous <= 0.01 ? 1 : previous;
+            if (excluded)
+            {
+                _ = SetWindowDisplayAffinity(handle, 0);
+            }
+            else
+            {
+                _window.Opacity = previous <= 0.01 ? 1 : previous;
+            }
+
             _capturing = false;
         }
     }
 
     private void Queue()
     {
-        if (_window.IsLoaded)
+        if (_window.IsLoaded && _window.IsVisible)
         {
             _debounce.Stop();
             _debounce.Start();
@@ -82,7 +103,7 @@ internal sealed class GlassBackdrop
 
     private BitmapSource? Capture()
     {
-        if (PresentationSource.FromVisual(_window) is not System.Windows.Interop.HwndSource source ||
+        if (PresentationSource.FromVisual(_window) is not HwndSource source ||
             source.CompositionTarget is null)
         {
             return null;
@@ -97,8 +118,8 @@ internal sealed class GlassBackdrop
             return null;
         }
 
-        using var bitmap = new System.Drawing.Bitmap(width, height);
-        using (var graphics = System.Drawing.Graphics.FromImage(bitmap))
+        using var full = new System.Drawing.Bitmap(width, height);
+        using (var graphics = System.Drawing.Graphics.FromImage(full))
         {
             graphics.CopyFromScreen(
                 (int)Math.Round(origin.X),
@@ -108,8 +129,13 @@ internal sealed class GlassBackdrop
                 new System.Drawing.Size(width, height));
         }
 
+        // 半分辨率足够做模糊，显著降低每帧开销。
+        using var half = new System.Drawing.Bitmap(
+            full,
+            new System.Drawing.Size(Math.Max(1, width / 2), Math.Max(1, height / 2)));
+
         using var stream = new MemoryStream();
-        bitmap.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+        half.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
         stream.Position = 0;
 
         var image = new BitmapImage();
@@ -120,4 +146,8 @@ internal sealed class GlassBackdrop
         image.Freeze();
         return image;
     }
+
+    [DllImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SetWindowDisplayAffinity(IntPtr hwnd, uint affinity);
 }
