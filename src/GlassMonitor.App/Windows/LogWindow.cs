@@ -184,12 +184,12 @@ public sealed class LogWindow : Window
         try
         {
             var path = _log.Export(dialog.FileName);
-            MessageBox.Show($"日志已保存：\n{path}", "Glass Monitor",
+            MessageBox.Show($"日志已保存：\n{path}", "GlassTunnel",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"保存失败：{ex.Message}", "Glass Monitor",
+            MessageBox.Show($"保存失败：{ex.Message}", "GlassTunnel",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }

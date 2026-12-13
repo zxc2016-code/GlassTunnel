@@ -96,7 +96,7 @@ public sealed class LogService
     {
         var snapshot = Entries();
         using var writer = new StreamWriter(path, append: false, System.Text.Encoding.UTF8);
-        writer.WriteLine($"# Glass Monitor 日志导出 {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+        writer.WriteLine($"# GlassTunnel 日志导出 {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
         writer.WriteLine($"# 条数：{snapshot.Count}");
         foreach (var entry in snapshot)
         {

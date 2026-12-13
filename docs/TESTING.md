@@ -83,7 +83,7 @@ nvidia-smi --query-gpu=utilization.gpu,temperature.gpu,memory.used,fan.speed --f
 ## 4. 主窗口
 
 ```powershell
-Start-Process .\src\GlassMonitor.App\bin\Debug\net10.0-windows\GlassMonitor.exe -Verb RunAs
+Start-Process .\src\GlassMonitor.App\bin\Debug\net10.0-windows\GlassTunnel.exe -Verb RunAs
 ```
 
 检查清单：
@@ -142,10 +142,10 @@ Start-Process .\src\GlassMonitor.App\bin\Debug\net10.0-windows\GlassMonitor.exe 
 ```powershell
 dotnet publish src\GlassMonitor.App\GlassMonitor.App.csproj `
   -c Release -r win-x64 --self-contained false `
-  -o artifacts\GlassMonitor
+  -o artifacts\GlassTunnel
 ```
 
-在一台**没有 SDK、只装 .NET 10 Desktop Runtime** 的机器上运行 `GlassMonitor.exe`：
+在一台**没有 SDK、只装 .NET 10 Desktop Runtime** 的机器上运行 `GlassTunnel.exe`：
 
 - 应正常启动；
 - 应弹出 UAC；

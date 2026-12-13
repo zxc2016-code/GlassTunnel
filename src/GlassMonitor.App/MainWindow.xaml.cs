@@ -196,14 +196,14 @@ public partial class MainWindow : Window
                 _tray is not null)
             {
                 Hide();
-                _tray.ShowBalloon("Glass Monitor", "已最小化到托盘，右键托盘图标打开菜单。");
+                _tray.ShowBalloon("GlassTunnel", "已最小化到托盘，右键托盘图标打开菜单。");
             }
         }
         catch (Exception exception)
         {
             MessageBox.Show(
                 $"传感器初始化失败：\n{exception.Message}",
-                "Glass Monitor",
+                "GlassTunnel",
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }
@@ -322,7 +322,7 @@ public partial class MainWindow : Window
         {
             MessageBox.Show(
                 $"打开设置失败：{ex.Message}",
-                "Glass Monitor",
+                "GlassTunnel",
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }
@@ -698,7 +698,7 @@ public partial class MainWindow : Window
         var enabled = !_viewModel.Settings.Overlay.Enabled;
         _hudManager.SetOverlayEnabled(enabled);
         _tray?.ShowBalloon(
-            "Glass Monitor",
+            "GlassTunnel",
             enabled
                 ? "HUD 覆盖层已开启；无边框/窗口化游戏可见，独占全屏建议用桌面预览。"
                 : "HUD 覆盖层已关闭。");
@@ -720,9 +720,9 @@ public partial class MainWindow : Window
         {
             var directory = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-                "GlassMonitor");
+                "GlassTunnel");
             Directory.CreateDirectory(directory);
-            var path = Path.Combine(directory, $"glassmonitor-{DateTime.Now:yyyyMMdd-HHmmss}.csv");
+            var path = Path.Combine(directory, $"glasstunnel-{DateTime.Now:yyyyMMdd-HHmmss}.csv");
             _viewModel.Services.Telemetry.ExportCsv(path);
             _tray?.ShowBalloon("监控日志", $"已导出：{path}");
         }
@@ -759,7 +759,7 @@ public partial class MainWindow : Window
             e.Cancel = true;
             Hide();
             _viewModel.Services.SetBackgroundMode(true);
-            _tray.ShowBalloon("Glass Monitor", "已隐藏到托盘，监控仍在后台运行（右键托盘选择“完全退出”结束进程）。");
+            _tray.ShowBalloon("GlassTunnel", "已隐藏到托盘，监控仍在后台运行（右键托盘选择“完全退出”结束进程）。");
         }
         else
         {

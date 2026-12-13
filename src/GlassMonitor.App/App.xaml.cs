@@ -15,13 +15,16 @@ public partial class App : Application
         {
             // Phase 2：在 StartupUri 创建 MainWindow 之前初始化服务容器。
             Services = new AppServices();
+
+            // 旧版 GlassMonitor 开机启动项迁移到 GlassTunnel。
+            AutostartService.MigrateLegacyEntry();
         }
         catch (Exception ex)
         {
             try
             {
                 File.WriteAllText(
-                    Path.Combine(Path.GetTempPath(), "GlassMonitor-startup-error.txt"),
+                    Path.Combine(Path.GetTempPath(), "GlassTunnel-startup-error.txt"),
                     $"[{DateTime.Now:O}]\n{ex}");
             }
             catch
@@ -31,8 +34,8 @@ public partial class App : Application
 
             MessageBox.Show(
                 $"后台服务初始化失败：\n{ex.Message}\n\n" +
-                "程序将退出。请查看 %TEMP%\\GlassMonitor-startup-error.txt。",
-                "Glass Monitor",
+                "程序将退出。请查看 %TEMP%\\GlassTunnel-startup-error.txt。",
+                "GlassTunnel",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
             Shutdown();
@@ -68,7 +71,7 @@ public partial class App : Application
         WriteCrashLog(e.Exception);
         MessageBox.Show(
             $"发生未处理错误：\n{e.Exception.Message}\n\n详细信息已写入日志。",
-            "Glass Monitor",
+            "GlassTunnel",
             MessageBoxButton.OK,
             MessageBoxImage.Error);
         e.Handled = true;
@@ -88,7 +91,7 @@ public partial class App : Application
         {
             var directory = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "GlassMonitor",
+                "GlassTunnel",
                 "logs");
 
             Directory.CreateDirectory(directory);

@@ -80,7 +80,7 @@ public sealed class TrayService : IDisposable
         _notifyIcon = new Forms.NotifyIcon
         {
             Icon = icon,
-            Text = "Glass Monitor · 只读硬件监控",
+            Text = "GlassTunnel · 只读硬件监控",
             Visible = true,
             ContextMenuStrip = _menu,
         };

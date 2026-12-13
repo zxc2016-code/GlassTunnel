@@ -5,8 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Deterministic>true</Deterministic>
     <Version>1.0.0</Version>
-    <Authors>GlassMonitor</Authors>
-    <Product>Glass Monitor</Product>
-    <Copyright>Copyright © 2026 GlassMonitor</Copyright>
+    <Authors>GlassTunnel</Authors>
+    <Product>GlassTunnel</Product>
+    <Copyright>Copyright © 2026 GlassTunnel contributors</Copyright>
   </PropertyGroup>
 </Project>

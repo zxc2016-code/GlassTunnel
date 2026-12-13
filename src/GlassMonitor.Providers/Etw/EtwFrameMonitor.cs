@@ -100,7 +100,7 @@ public sealed class EtwFrameMonitor : IDisposable
 
         try
         {
-            _session = new TraceEventSession("GlassMonitor-FPS")
+            _session = new TraceEventSession("GlassTunnel-FPS")
             {
                 StopOnDispose = true,
             };

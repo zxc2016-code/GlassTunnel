@@ -328,7 +328,7 @@ public sealed class ToolLinksWindow : Window
         {
             MessageBox.Show(
                 "请填写有效名称和以 http/https 开头的链接。",
-                "Glass Monitor",
+                "GlassTunnel",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
             return;
@@ -363,7 +363,7 @@ public sealed class ToolLinksWindow : Window
         {
             MessageBox.Show(
                 "无法打开浏览器，请复制链接手动访问。",
-                "Glass Monitor",
+                "GlassTunnel",
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }

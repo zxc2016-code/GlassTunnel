@@ -5,13 +5,14 @@ namespace GlassMonitor.App.Services;
 
 /// <summary>
 /// Phase 2 新增：开机自启。
-/// 使用 HKCU Run（不需要管理员），值为 "GlassMonitor.exe" --minimized。
+/// 使用 HKCU Run（不需要管理员），值为 "GlassTunnel.exe" --minimized。
 /// 只写当前用户的启动项，不修改系统服务/计划任务。
 /// </summary>
 public static class AutostartService
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string ValueName = "GlassMonitor";
+    private const string ValueName = "GlassTunnel";
+    private const string LegacyValueName = "GlassMonitor";
 
     public static void Apply(bool enabled)
     {
@@ -27,6 +28,7 @@ public static class AutostartService
             if (!enabled)
             {
                 key.DeleteValue(ValueName, throwOnMissingValue: false);
+                key.DeleteValue(LegacyValueName, throwOnMissingValue: false);
                 return;
             }
 
@@ -37,6 +39,7 @@ public static class AutostartService
             }
 
             key.SetValue(ValueName, $"\"{exe}\" --minimized");
+            key.DeleteValue(LegacyValueName, throwOnMissingValue: false);
         }
         catch
         {
@@ -57,16 +60,37 @@ public static class AutostartService
         }
     }
 
+    /// <summary>旧版 GlassMonitor 启动项迁移成 GlassTunnel（保留“已开启”状态）。</summary>
+    public static void MigrateLegacyEntry()
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(RunKey, writable: true);
+            var legacy = key?.GetValue(LegacyValueName) as string;
+            if (string.IsNullOrEmpty(legacy))
+            {
+                return;
+            }
+
+            key!.DeleteValue(LegacyValueName, throwOnMissingValue: false);
+            Apply(true);
+        }
+        catch
+        {
+            // 迁移失败不影响启动。
+        }
+    }
+
     private static string ResolveExecutable()
     {
         var process = Environment.ProcessPath;
         if (!string.IsNullOrWhiteSpace(process) &&
-            process.EndsWith("GlassMonitor.exe", StringComparison.OrdinalIgnoreCase))
+            process.EndsWith("GlassTunnel.exe", StringComparison.OrdinalIgnoreCase))
         {
             return process;
         }
 
-        var candidate = Path.Combine(AppContext.BaseDirectory, "GlassMonitor.exe");
+        var candidate = Path.Combine(AppContext.BaseDirectory, "GlassTunnel.exe");
         return File.Exists(candidate) ? candidate : process ?? string.Empty;
     }
 }

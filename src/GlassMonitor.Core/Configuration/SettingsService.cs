@@ -524,7 +524,7 @@ public sealed class SettingsService
         {
             settings.ScreenshotDirectory = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
-                "GlassMonitor");
+                "GlassTunnel");
         }
     }
 

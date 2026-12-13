@@ -161,13 +161,13 @@ MainViewModel（UI 线程映射）
 
 | 内容 | 路径 |
 |---|---|
-| 主配置 | `%LOCALAPPDATA%\GlassMonitor\settings.json` |
-| 时长 | `%LOCALAPPDATA%\GlassMonitor\gametime.json` |
-| 告警日志 | `%LOCALAPPDATA%\GlassMonitor\logs\alerts-yyyyMMdd.jsonl` |
-| 监控缓存 | `%LOCALAPPDATA%\GlassMonitor\telemetry-cache.jsonl` |
+| 主配置 | `%LOCALAPPDATA%\GlassTunnel\settings.json` |
+| 时长 | `%LOCALAPPDATA%\GlassTunnel\gametime.json` |
+| 告警日志 | `%LOCALAPPDATA%\GlassTunnel\logs\alerts-yyyyMMdd.jsonl` |
+| 监控缓存 | `%LOCALAPPDATA%\GlassTunnel\telemetry-cache.jsonl` |
 | 默认截图目录 | `%USERPROFILE%\Pictures\GlassMonitor`（可改） |
 
-> 受限令牌/只读配置目录时，程序回退到 `%TEMP%\GlassMonitor`，保证能启动。
+> 受限令牌/只读配置目录时，程序回退到 `%TEMP%\GlassTunnel`，保证能启动。
 
 ### 4.2 预设页
 
@@ -304,7 +304,7 @@ CPU/GPU 温度不方便人为加热，建议用**内存使用率**做确定性�
 
 1. 设置 → 计时与告警 → 添加规则：指标 `MemoryUsage`，预警 `1`，危险 `2`，启用。
 2. 保存并应用；HUD/主窗口内存指标应立即变红（因为当前内存 > 2%）。
-3. 打开 `%LOCALAPPDATA%\GlassMonitor\logs\alerts-yyyyMMdd.jsonl`（或 `%TEMP%\GlassMonitor\logs`），应看到一条 MemoryUsage/Danger 记录。
+3. 打开 `%LOCALAPPDATA%\GlassTunnel\logs\alerts-yyyyMMdd.jsonl`（或 `%TEMP%\GlassTunnel\logs`），应看到一条 MemoryUsage/Danger 记录。
 4. 勾选“临时静默”，保存；颜色/闪烁/日志应停止；取消静默后恢复。
 5. 把规则改回 MemoryUsage 95/99，确认不再误报。
 
@@ -348,7 +348,7 @@ CPU/GPU 温度不方便人为加热，建议用**内存使用率**做确定性�
 1. 关闭主窗口：应隐藏到托盘（默认开启），监控继续。
 2. 右键托盘：打开主界面、显示/隐藏 HUD、HUD 截图、切换预设、游戏时长、打开设置、导出日志、退出。
 3. 设置 → 系统与风险：勾选“开机自启”，保存；检查注册表 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 有 `GlassMonitor`。
-4. 勾选“启动后最小化到托盘”，注销/重启（或手动运行 `GlassMonitor.exe --minimized`）验证。
+4. 勾选“启动后最小化到托盘”，注销/重启（或手动运行 `GlassTunnel.exe --minimized`）验证。
 5. 打开桌面预览 → 托盘“HUD 截图”，检查 `Pictures\GlassMonitor\HUD-*.png`。
 6. 从托盘退出，确认进程结束、时长/缓存已保存。
 

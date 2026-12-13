@@ -30,14 +30,14 @@ try {
         dotnet publish src\GlassMonitor.App\GlassMonitor.App.csproj `
             -c Release -r win-x64 --self-contained false `
             -p:PublishSingleFile=false `
-            -o artifacts\GlassMonitor
+            -o artifacts\GlassTunnel
         # For a portable build (bundled .NET runtime):
-        #   dotnet publish src\GlassMonitor.App\GlassMonitor.App.csproj -c Release -r win-x64 --self-contained true -o artifacts\GlassMonitor-portable
+        #   dotnet publish src\GlassMonitor.App\GlassMonitor.App.csproj -c Release -r win-x64 --self-contained true -o artifacts\GlassTunnel-portable
         if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }
     }
 
     if ($Run) {
-        $exe = Join-Path $PSScriptRoot "src\GlassMonitor.App\bin\$Configuration\net10.0-windows\GlassMonitor.exe"
+        $exe = Join-Path $PSScriptRoot "src\GlassMonitor.App\bin\$Configuration\net10.0-windows\GlassTunnel.exe"
         if (-not (Test-Path $exe)) { throw "Build output not found: $exe" }
         Write-Host "== run (UAC required) ==" -ForegroundColor Cyan
         Start-Process -FilePath $exe -Verb RunAs

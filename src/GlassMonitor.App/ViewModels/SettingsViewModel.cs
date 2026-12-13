@@ -432,7 +432,7 @@ public sealed class SettingsViewModel : ObservableObject
 
         if (MessageBox.Show(
                 $"确定删除预设「{SelectedPreset.Name}」？",
-                "Glass Monitor",
+                "GlassTunnel",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question) != MessageBoxResult.Yes)
         {
@@ -455,7 +455,7 @@ public sealed class SettingsViewModel : ObservableObject
     {
         var dialog = new OpenFileDialog
         {
-            Filter = "Glass Monitor 预设 (*.json)|*.json|所有文件 (*.*)|*.*",
+            Filter = "GlassTunnel 预设 (*.json)|*.json|所有文件 (*.*)|*.*",
             Title = "导入 HUD 预设",
         };
 
@@ -475,7 +475,7 @@ public sealed class SettingsViewModel : ObservableObject
         {
             MessageBox.Show(
                 $"导入失败：{ex.Message}\n\n文件没有被修改。",
-                "Glass Monitor",
+                "GlassTunnel",
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }
@@ -516,7 +516,7 @@ public sealed class SettingsViewModel : ObservableObject
 
         var dialog = new SaveFileDialog
         {
-            Filter = "Glass Monitor 预设 (*.json)|*.json",
+            Filter = "GlassTunnel 预设 (*.json)|*.json",
             FileName = $"{SafeFileName(SelectedPreset.Name)}.json",
             Title = "导出 HUD 预设",
         };
@@ -535,7 +535,7 @@ public sealed class SettingsViewModel : ObservableObject
         {
             MessageBox.Show(
                 $"导出失败：{ex.Message}",
-                "Glass Monitor",
+                "GlassTunnel",
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }
@@ -545,7 +545,7 @@ public sealed class SettingsViewModel : ObservableObject
     {
         if (MessageBox.Show(
                 "用内置默认值覆盖 3 套内置预设？自定义预设不受影响。",
-                "Glass Monitor",
+                "GlassTunnel",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question) != MessageBoxResult.Yes)
         {
@@ -720,7 +720,7 @@ public sealed class SettingsViewModel : ObservableObject
         {
             MessageBox.Show(
                 $"导出失败：{ex.Message}",
-                "Glass Monitor",
+                "GlassTunnel",
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }
@@ -765,7 +765,7 @@ public sealed class SettingsViewModel : ObservableObject
     {
         if (MessageBox.Show(
                 "清空全部游戏时长记录？此操作不可撤销。",
-                "Glass Monitor",
+                "GlassTunnel",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning) != MessageBoxResult.Yes)
         {

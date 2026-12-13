@@ -41,7 +41,7 @@ public static class DefaultSettings
             Tray = new TraySettings(),
             ScreenshotDirectory = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
-                "GlassMonitor"),
+                "GlassTunnel"),
         };
     }
 

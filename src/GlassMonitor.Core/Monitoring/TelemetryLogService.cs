@@ -36,7 +36,7 @@ public sealed class TelemetryLogService : IDisposable
         catch
         {
             // 受限令牌/只读目录：退回临时目录，保证监控主流程不崩。
-            directory = Path.Combine(Path.GetTempPath(), "GlassMonitor");
+            directory = Path.Combine(Path.GetTempPath(), "GlassTunnel");
             try
             {
                 Directory.CreateDirectory(directory);

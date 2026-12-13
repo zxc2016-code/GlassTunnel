@@ -62,7 +62,7 @@ src/GlassMonitor.App/SettingsWindow.xaml               # 网络/HUD 新设置项
 ```powershell
 dotnet build GlassMonitor.sln -c Debug
 .\tools\GlassMonitor.Probe\bin\Debug\net10.0\GlassMonitor.Probe.exe --phase2test   # PASS 24 / FAIL 0
-.\src\GlassMonitor.App\bin\Debug\net10.0-windows\GlassMonitor.exe --no-overlay
+.\src\GlassMonitor.App\bin\Debug\net10.0-windows\GlassTunnel.exe --no-overlay
 ```
 
 手动验证：

@@ -103,7 +103,7 @@ dotnet run --project src/GlassMonitor.App
 发布便携版：
 
 ```powershell
-dotnet publish src/GlassMonitor.App -c Release -r win-x64 --self-contained false -o artifacts/GlassMonitor
+dotnet publish src/GlassMonitor.App -c Release -r win-x64 --self-contained false -o artifacts/GlassTunnel
 ```
 
 > CPU 温度/风扇依赖 LibreHardwareMonitor 内核驱动，需要**管理员权限**；部分机器受 HVCI/驱动阻止列表/安全软件影响会显示 `N/A`。
@@ -119,7 +119,9 @@ tools/GlassMonitor.Probe/bin/Debug/net10.0/GlassMonitor.Probe.exe --tunneltest  
 
 ## 数据与隐私
 
-- 配置/时长/日志写入 `%LOCALAPPDATA%\GlassMonitor`；目录不可写时回退到程序目录 `GlassMonitorData` 或临时目录。
+- 配置/时长/日志写入 `%LOCALAPPDATA%\GlassTunnel`；目录不可写时回退到程序目录 `GlassTunnelData` 或临时目录。
+- 首次启动会自动把旧 `GlassMonitor` 目录的配置迁移到 `GlassTunnel`。
+- 工程内部命名空间/项目目录仍沿用 `GlassMonitor.*`（历史工程名），不影响程序名 `GlassTunnel.exe`。
 - 不上传任何数据；组网隧道仅在你主动开启时建立 TCP 连接。
 - 插件为 JSON 声明式配置，不执行代码。
 
