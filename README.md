@@ -1,5 +1,5 @@
 # GlassTunnel
-版项目是一个用ai改的MSI Afterburner 微星小飞机
+（版项目是一个用ai改的MSI Afterburner 微星小飞机）
 > **只读 Windows 游戏工具箱**：液态玻璃硬件监控 HUD、Minecraft 工具箱、局域网组网、下载器、插件系统。
 > A read-only Windows game toolbox — hardware HUD, Minecraft tools, LAN tunneling, downloader and plugins.
 
@@ -151,3 +151,7 @@ tools/GlassMonitor.Probe/bin/Debug/net10.0/GlassMonitor.Probe.exe --tunneltest  
 [MIT](LICENSE) © 2026 GlassTunnel contributors
 
 > 第三方组件：LibreHardwareMonitorLib（MPL-2.0）、Microsoft.Diagnostics.Tracing.TraceEvent（MIT）、NVIDIA NVML（随驱动分发）。详见 `docs/COMPATIBILITY.md`。
+## 作者
+该项目是一个5年级的小孩用ai做的不好勿喷
+## 赞助
+爱发电：https://afdian.com/a/wgzxc
