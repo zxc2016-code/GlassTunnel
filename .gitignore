@@ -59,3 +59,6 @@ docs/PROMO.md
 *.suo
 .DS_Store
 Thumbs.db
+
+# Local debugging captures
+/tools/debug/
