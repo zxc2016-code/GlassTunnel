@@ -15,12 +15,12 @@
 ### 1.2 修改位置
 
 ```text
-src/GlassMonitor.Core/Configuration/HudModels.cs       # PerformanceMode / EnableEntryAnimation
-src/GlassMonitor.Core/Configuration/SettingsService.cs # normalize
-src/GlassMonitor.App/Services/AppServices.cs           # SetBackgroundMode / EffectiveHardwareMs
-src/GlassMonitor.App/MainWindow.xaml.cs                # X→托盘 / ShowMain 恢复 / 入场动画
-src/GlassMonitor.App/Services/TrayService.cs           # “完全退出”
-src/GlassMonitor.App/SettingsWindow.xaml               # 入场动画 + 性能预设
+src/GlassTunnel.Core/Configuration/HudModels.cs       # PerformanceMode / EnableEntryAnimation
+src/GlassTunnel.Core/Configuration/SettingsService.cs # normalize
+src/GlassTunnel.App/Services/AppServices.cs           # SetBackgroundMode / EffectiveHardwareMs
+src/GlassTunnel.App/MainWindow.xaml.cs                # X→托盘 / ShowMain 恢复 / 入场动画
+src/GlassTunnel.App/Services/TrayService.cs           # “完全退出”
+src/GlassTunnel.App/SettingsWindow.xaml               # 入场动画 + 性能预设
 ```
 
 ### 1.3 验证
@@ -42,12 +42,12 @@ src/GlassMonitor.App/SettingsWindow.xaml               # 入场动画 + 性能�
 ### 2.2 修改位置
 
 ```text
-src/GlassMonitor.Core/Configuration/HudModels.cs       # GlowStrength/Shine
-src/GlassMonitor.Core/Configuration/SettingsService.cs # clamp
-src/GlassMonitor.App/Controls/HudVisuals.cs            # Glow()
-src/GlassMonitor.App/Controls/MetricHudView.cs         # 外光晕 + 表层微光叠加
-src/GlassMonitor.App/Controls/KeyHudView.cs            # 外光晕
-src/GlassMonitor.App/SettingsWindow.xaml               # 设置项
+src/GlassTunnel.Core/Configuration/HudModels.cs       # GlowStrength/Shine
+src/GlassTunnel.Core/Configuration/SettingsService.cs # clamp
+src/GlassTunnel.App/Controls/HudVisuals.cs            # Glow()
+src/GlassTunnel.App/Controls/MetricHudView.cs         # 外光晕 + 表层微光叠加
+src/GlassTunnel.App/Controls/KeyHudView.cs            # 外光晕
+src/GlassTunnel.App/SettingsWindow.xaml               # 设置项
 ```
 
 ### 2.3 验证
@@ -77,8 +77,8 @@ src/GlassMonitor.App/SettingsWindow.xaml               # 设置项
 ### 3.2 修改位置
 
 ```text
-src/GlassMonitor.App/MainWindow.xaml    # 6 板块分组
-src/GlassMonitor.App/MainWindow.xaml.cs # 组网隧道/插件中心占位处理
+src/GlassTunnel.App/MainWindow.xaml    # 6 板块分组
+src/GlassTunnel.App/MainWindow.xaml.cs # 组网隧道/插件中心占位处理
 ```
 
 ### 3.3 验证
@@ -107,10 +107,10 @@ src/GlassMonitor.App/MainWindow.xaml.cs # 组网隧道/插件中心占位处理
 ### 4.3 修改位置
 
 ```text
-src/GlassMonitor.Core/Configuration/HudModels.cs       # McLaunchConfig + AppSettings.McLaunchConfigs
-src/GlassMonitor.Core/Configuration/SettingsService.cs # normalize
-src/GlassMonitor.App/Windows/McToolboxWindow.cs        # 新增
-src/GlassMonitor.App/MainWindow.xaml.cs                # 导航接入/关闭
+src/GlassTunnel.Core/Configuration/HudModels.cs       # McLaunchConfig + AppSettings.McLaunchConfigs
+src/GlassTunnel.Core/Configuration/SettingsService.cs # normalize
+src/GlassTunnel.App/Windows/McToolboxWindow.cs        # 新增
+src/GlassTunnel.App/MainWindow.xaml.cs                # 导航接入/关闭
 ```
 
 ### 4.4 验证
@@ -150,12 +150,12 @@ src/GlassMonitor.App/MainWindow.xaml.cs                # 导航接入/关闭
 ### 5.4 修改位置
 
 ```text
-src/GlassMonitor.Core/Networking/TunnelService.cs   # 新增
-src/GlassMonitor.Core/Configuration/HudModels.cs    # TunnelSettings
-src/GlassMonitor.Core/Configuration/SettingsService.cs
-src/GlassMonitor.App/Windows/TunnelWindow.cs         # 新增
-src/GlassMonitor.App/MainWindow.xaml.cs              # 导航接入
-tools/GlassMonitor.Probe/Program.cs                  # --tunneltest
+src/GlassTunnel.Core/Networking/TunnelService.cs   # 新增
+src/GlassTunnel.Core/Configuration/HudModels.cs    # TunnelSettings
+src/GlassTunnel.Core/Configuration/SettingsService.cs
+src/GlassTunnel.App/Windows/TunnelWindow.cs         # 新增
+src/GlassTunnel.App/MainWindow.xaml.cs              # 导航接入
+tools/GlassTunnel.Probe/Program.cs                  # --tunneltest
 ```
 
 ---
@@ -176,11 +176,11 @@ tools/GlassMonitor.Probe/Program.cs                  # --tunneltest
 ### 6.2 修改位置
 
 ```text
-src/GlassMonitor.Core/Networking/DownloaderService.cs  # 新增
-src/GlassMonitor.App/Windows/DownloaderWindow.cs        # 新增
-src/GlassMonitor.App/Services/AppServices.cs            # 接入
-src/GlassMonitor.App/Services/TrayService.cs            # 托盘菜单
-src/GlassMonitor.App/MainWindow.xaml.cs                 # 打开下载器
+src/GlassTunnel.Core/Networking/DownloaderService.cs  # 新增
+src/GlassTunnel.App/Windows/DownloaderWindow.cs        # 新增
+src/GlassTunnel.App/Services/AppServices.cs            # 接入
+src/GlassTunnel.App/Services/TrayService.cs            # 托盘菜单
+src/GlassTunnel.App/MainWindow.xaml.cs                 # 打开下载器
 ```
 
 ### 6.3 验证
@@ -209,10 +209,10 @@ src/GlassMonitor.App/MainWindow.xaml.cs                 # 打开下载器
 ### 7.3 修改位置
 
 ```text
-src/GlassMonitor.Core/Configuration/HudModels.cs       # PluginManifest/PluginAction/PluginGameRule + AppSettings.Plugins
-src/GlassMonitor.Core/Configuration/SettingsService.cs # normalize
-src/GlassMonitor.App/Windows/PluginsWindow.cs           # 新增
-src/GlassMonitor.App/MainWindow.xaml.cs                 # 导航接入 + 内部动作分发
+src/GlassTunnel.Core/Configuration/HudModels.cs       # PluginManifest/PluginAction/PluginGameRule + AppSettings.Plugins
+src/GlassTunnel.Core/Configuration/SettingsService.cs # normalize
+src/GlassTunnel.App/Windows/PluginsWindow.cs           # 新增
+src/GlassTunnel.App/MainWindow.xaml.cs                 # 导航接入 + 内部动作分发
 ```
 
 ### 7.4 验证
@@ -234,9 +234,9 @@ src/GlassMonitor.App/MainWindow.xaml.cs                 # 导航接入 + 内部�
 ### 8.2 修改位置
 
 ```text
-src/GlassMonitor.App/Windows/SelfTestWindow.cs   # 新增
-src/GlassMonitor.App/Services/TrayService.cs     # 菜单扩展 + command 回调
-src/GlassMonitor.App/MainWindow.xaml.cs          # HandleTrayCommand / OpenSelfTest
+src/GlassTunnel.App/Windows/SelfTestWindow.cs   # 新增
+src/GlassTunnel.App/Services/TrayService.cs     # 菜单扩展 + command 回调
+src/GlassTunnel.App/MainWindow.xaml.cs          # HandleTrayCommand / OpenSelfTest
 ```
 
 ### 8.3 验证
@@ -261,9 +261,9 @@ src/GlassMonitor.App/MainWindow.xaml.cs          # HandleTrayCommand / OpenSelfT
 ### 9.2 修改位置
 
 ```text
-src/GlassMonitor.App/Windows/GamesWindow.cs   # 新增
-src/GlassMonitor.App/MainWindow.xaml          # 导航项
-src/GlassMonitor.App/MainWindow.xaml.cs       # 入口/关闭
+src/GlassTunnel.App/Windows/GamesWindow.cs   # 新增
+src/GlassTunnel.App/MainWindow.xaml          # 导航项
+src/GlassTunnel.App/MainWindow.xaml.cs       # 入口/关闭
 ```
 
 ### 9.3 验证

@@ -38,54 +38,54 @@
 ### 2.1 新增文件
 
 ```text
-src/GlassMonitor.Core/Configuration/
+src/GlassTunnel.Core/Configuration/
   HudModels.cs                 # HUD、按键、网络、计时、告警、图表、主题、托盘配置
   DefaultSettings.cs           # 3 套内置预设 + 默认值
   SettingsService.cs           # 配置/预设读写、导入导出、损坏回退
 
-src/GlassMonitor.Core/Input/
+src/GlassTunnel.Core/Input/
   InputMonitor.cs              # GetAsyncKeyState 轮询，无 Hook
 
-src/GlassMonitor.Core/Metrics/
+src/GlassTunnel.Core/Metrics/
   MetricFormatter.cs           # 温度/流量/时长/单位格式化
 
-src/GlassMonitor.Core/Monitoring/
+src/GlassTunnel.Core/Monitoring/
   NetworkMonitor.cs            # Ping + 网卡吞吐
   GameTimeService.cs           # 游戏时长持久化
   AlertService.cs              # 双阈值告警 + 日志
   TelemetryLogService.cs       # 监控缓存 + CSV
 
-src/GlassMonitor.Providers/Etw/
+src/GlassTunnel.Providers/Etw/
   EtwFrameMonitor.cs           # ETW Present 帧率（实验性）
 
-src/GlassMonitor.App/Services/
+src/GlassTunnel.App/Services/
   AppServices.cs               # 服务容器/生命周期
   GameProcessWatcher.cs         # 绑定进程/前后台轮询
   HudManager.cs                 # 覆盖层/预览/截图
   TrayService.cs                # 托盘
   AutostartService.cs           # HKCU Run 开机自启
 
-src/GlassMonitor.App/Controls/
+src/GlassTunnel.App/Controls/
   HudVisuals.cs                 # 颜色/字体解析
   MetricHudView.cs              # 主 HUD 渲染
   KeyHudView.cs                 # 按键 HUD 渲染
 
-src/GlassMonitor.App/Windows/
+src/GlassTunnel.App/Windows/
   HudOverlayWindow.cs           # 透明置顶点击穿透覆盖层
   HudPreviewWindow.cs           # 可拖动桌面预览（安全模式）
   ChartsWindow.cs               # 可配置曲线面板
   HudPositioning.cs             # 对齐换算
 
-src/GlassMonitor.App/Interop/
+src/GlassTunnel.App/Interop/
   RawInputWheelSource.cs        # 官方 Raw Input 滚轮
 
-src/GlassMonitor.App/ViewModels/
+src/GlassTunnel.App/ViewModels/
   SettingsViewModel.cs
   RelayCommand.cs
 
-src/GlassMonitor.App/SettingsWindow.xaml / .xaml.cs
+src/GlassTunnel.App/SettingsWindow.xaml / .xaml.cs
 
-tools/GlassMonitor.Probe/
+tools/GlassTunnel.Probe/
   EtwProbe.cs                   # --etw 诊断
   Phase2Tests.cs                # --phase2test 24 项自检
 
@@ -117,12 +117,12 @@ docs/images/phase2-hud.png
 
 1. **备份**当前可运行版本（源码 + `artifacts`）。
 2. 将上面“新增文件”复制到相同相对路径。
-3. 用本仓库的 `GlassMonitor.App.csproj`、`GlassMonitor.Providers.csproj`、`GlassMonitor.Probe.csproj` 覆盖旧文件（或只合并其中 PackageReference / UseWindowsForms）。
+3. 用本仓库的 `GlassTunnel.App.csproj`、`GlassTunnel.Providers.csproj`、`GlassTunnel.Probe.csproj` 覆盖旧文件（或只合并其中 PackageReference / UseWindowsForms）。
 4. 合并 `MetricKind/MetricCatalog/MetricDefinition/SensorHub/Sparkline/App.xaml/MainWindow` 的修改；确认 `App.xaml` 的 `ShutdownMode` 为 `OnExplicitShutdown`，否则托盘关闭窗口会退出。
 5. `dotnet restore`：会新增 TraceEvent 及其依赖。
-6. `dotnet build GlassMonitor.sln -c Debug`。
-7. 先跑 `GlassMonitor.Probe.exe --phase2test`，再启动主程序。
-8. 若只想直接用成品，解压 `GlassMonitor-demo2-source.zip` 覆盖空目录即可，不需要手工合并。
+6. `dotnet build GlassTunnel.sln -c Debug`。
+7. 先跑 `GlassTunnel.Probe.exe --phase2test`，再启动主程序。
+8. 若只想直接用成品，解压 `GlassTunnel-demo2-source.zip` 覆盖空目录即可，不需要手工合并。
 
 ---
 
@@ -165,7 +165,7 @@ MainViewModel（UI 线程映射）
 | 时长 | `%LOCALAPPDATA%\GlassTunnel\gametime.json` |
 | 告警日志 | `%LOCALAPPDATA%\GlassTunnel\logs\alerts-yyyyMMdd.jsonl` |
 | 监控缓存 | `%LOCALAPPDATA%\GlassTunnel\telemetry-cache.jsonl` |
-| 默认截图目录 | `%USERPROFILE%\Pictures\GlassMonitor`（可改） |
+| 默认截图目录 | `%USERPROFILE%\Pictures\GlassTunnel`（可改） |
 
 > 受限令牌/只读配置目录时，程序回退到 `%TEMP%\GlassTunnel`，保证能启动。
 
@@ -264,10 +264,10 @@ MainViewModel（UI 线程映射）
 
 ```powershell
 dotnet restore
-dotnet build GlassMonitor.sln -c Debug
+dotnet build GlassTunnel.sln -c Debug
 
-.\tools\GlassMonitor.Probe\bin\Debug\net10.0\GlassMonitor.Probe.exe --selftest
-.\tools\GlassMonitor.Probe\bin\Debug\net10.0\GlassMonitor.Probe.exe --phase2test
+.\tools\GlassTunnel.Probe\bin\Debug\net10.0\GlassTunnel.Probe.exe --selftest
+.\tools\GlassTunnel.Probe\bin\Debug\net10.0\GlassTunnel.Probe.exe --phase2test
 ```
 
 预期：
@@ -347,9 +347,9 @@ CPU/GPU 温度不方便人为加热，建议用**内存使用率**做确定性�
 
 1. 关闭主窗口：应隐藏到托盘（默认开启），监控继续。
 2. 右键托盘：打开主界面、显示/隐藏 HUD、HUD 截图、切换预设、游戏时长、打开设置、导出日志、退出。
-3. 设置 → 系统与风险：勾选“开机自启”，保存；检查注册表 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 有 `GlassMonitor`。
+3. 设置 → 系统与风险：勾选“开机自启”，保存；检查注册表 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 有 `GlassTunnel`。
 4. 勾选“启动后最小化到托盘”，注销/重启（或手动运行 `GlassTunnel.exe --minimized`）验证。
-5. 打开桌面预览 → 托盘“HUD 截图”，检查 `Pictures\GlassMonitor\HUD-*.png`。
+5. 打开桌面预览 → 托盘“HUD 截图”，检查 `Pictures\GlassTunnel\HUD-*.png`。
 6. 从托盘退出，确认进程结束、时长/缓存已保存。
 
 ### 5.10 主题/多屏/DPI

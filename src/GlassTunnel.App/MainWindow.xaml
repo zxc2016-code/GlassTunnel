@@ -1,0 +1,890 @@
+<Window x:Class="GlassTunnel.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:GlassTunnel.App.Controls"
+        Title="GlassTunnel"
+        Width="1260"
+        Height="860"
+        MinWidth="1080"
+        MinHeight="720"
+        MaxWidth="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Width}"
+        MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Height}"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="Grayscale">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0"
+                      ResizeBorderThickness="6"
+                      GlassFrameThickness="0"
+                      CornerRadius="0"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Grid x:Name="RootGrid" Background="#E6070B12">
+
+        <!-- 真实玻璃底：窗口背后的桌面截图 + 高斯模糊，移动/缩放后刷新 -->
+        <Image x:Name="GlassBackdropImage"
+               Stretch="UniformToFill"
+               IsHitTestVisible="False"
+               Opacity="0.96" />
+
+        <!-- 背景光晕：只做视觉氛围，不参与命中测试 -->
+        <Canvas IsHitTestVisible="False" ClipToBounds="True">
+            <Ellipse Width="520" Height="520" Canvas.Left="-190" Canvas.Top="-240" Opacity="0.55">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#885EE7FF" Offset="0" />
+                        <GradientStop Color="#005EE7FF" Offset="1" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.Effect>
+                    <BlurEffect Radius="95" />
+                </Ellipse.Effect>
+            </Ellipse>
+            <Ellipse Width="620" Height="620" Canvas.Right="-240" Canvas.Bottom="-300" Opacity="0.42">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#88A78BFA" Offset="0" />
+                        <GradientStop Color="#00A78BFA" Offset="1" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.Effect>
+                    <BlurEffect Radius="110" />
+                </Ellipse.Effect>
+            </Ellipse>
+            <Ellipse Width="300" Height="300" Canvas.Left="520" Canvas.Top="-180" Opacity="0.22">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#885EF2B0" Offset="0" />
+                        <GradientStop Color="#005EF2B0" Offset="1" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.Effect>
+                    <BlurEffect Radius="100" />
+                </Ellipse.Effect>
+            </Ellipse>
+        </Canvas>
+
+        <Border x:Name="WindowTintLayer"
+                Background="{StaticResource WindowTintBrush}"
+                BorderBrush="#14FFFFFF"
+                BorderThickness="1"
+                CornerRadius="18" />
+
+        <!-- 真实液态玻璃的表层：细微噪点 + 左上高光 + 边缘折射高光 -->
+        <Border CornerRadius="18" IsHitTestVisible="False" Opacity="0.055">
+            <Border.Background>
+                <ImageBrush ImageSource="/Assets/glass-noise.png"
+                            TileMode="Tile"
+                            Viewport="0,0,192,192"
+                            ViewportUnits="Absolute" />
+            </Border.Background>
+        </Border>
+
+        <Border CornerRadius="18" IsHitTestVisible="False">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0.65,1">
+                    <GradientStop Color="#26FFFFFF" Offset="0" />
+                    <GradientStop Color="#08FFFFFF" Offset="0.32" />
+                    <GradientStop Color="#00FFFFFF" Offset="0.55" />
+                    <GradientStop Color="#0AFFFFFF" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+        </Border>
+
+        <!-- 主题亮度近似层：只压暗/提亮玻璃背景，不覆盖文字内容。 -->
+        <Border x:Name="BrightnessLayer" Background="Black" Opacity="0" IsHitTestVisible="False" />
+
+        <Grid Margin="18,14,18,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="58" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="28" />
+            </Grid.RowDefinitions>
+
+            <!-- ================= Top bar ================= -->
+            <Grid Grid.Row="0" Background="Transparent"
+                  MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="36" Height="36" CornerRadius="11"
+                            Background="{StaticResource LogoGradient}">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="18" Color="#5EE7FF" Opacity="0.35" ShadowDepth="0" />
+                        </Border.Effect>
+                        <TextBlock Text="G"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontFamily="Bahnschrift"
+                                   FontSize="19"
+                                   FontWeight="Bold"
+                                   Foreground="#06121A" />
+                    </Border>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="GLASSTUNNEL"
+                                   FontFamily="{StaticResource DisplayFont}"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                        <TextBlock Text="LIQUID TELEMETRY / READ ONLY"
+                                   FontFamily="{StaticResource MonoFont}"
+                                   FontSize="8.5"
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   Margin="0,2,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <!-- 【新增】常用操作区：切换预设 + 布局编辑 + 强制刷新 + 开启/关闭 HUD -->
+                    <ComboBox x:Name="PresetCombo"
+                              Width="150"
+                              Margin="0,0,8,0"
+                              FontSize="10"
+                              Foreground="{StaticResource TextSecondaryBrush}"
+                              Background="#14FFFFFF"
+                              BorderBrush="#22FFFFFF"
+                              SelectionChanged="PresetCombo_SelectionChanged"
+                              ToolTip="快速切换 HUD 预设" />
+                    <Button Content="布局编辑"
+                            Click="LayoutEditor_Click"
+                            Margin="0,0,8,0"
+                            Padding="10,6"
+                            FontSize="10"
+                            Cursor="Hand"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Background="#14FFFFFF"
+                            BorderBrush="#22FFFFFF"
+                            BorderThickness="1"
+                            ToolTip="打开桌面预览并进入分项拖动编辑模式" />
+                    <Button x:Name="HudForceRefreshButton"
+                            Content="强制刷新 HUD"
+                            Click="HudForceRefresh_Click"
+                            Margin="0,0,8,0"
+                            Padding="10,6"
+                            FontSize="10"
+                            Cursor="Hand"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Background="#14FFFFFF"
+                            BorderBrush="#22FFFFFF"
+                            BorderThickness="1"
+                            ToolTip="重新初始化覆盖层并强制重绘所有 HUD 项目（结果写入调试日志）" />
+                    <Button x:Name="SilentModeButton"
+                            Content="静默"
+                            Click="SilentMode_Click"
+                            Margin="0,0,8,0"
+                            Padding="10,6"
+                            FontSize="10"
+                            Cursor="Hand"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Background="#14FFFFFF"
+                            BorderBrush="#22FFFFFF"
+                            BorderThickness="1"
+                            ToolTip="一键隐藏全部 HUD（后台继续采集），再点恢复" />
+                    <Button x:Name="HudToggleButton"
+                            Content="开启 HUD"
+                            Click="HudToggle_Click"
+                            Margin="0,0,12,0"
+                            Padding="10,6"
+                            FontSize="10"
+                            Cursor="Hand"
+                            Foreground="{StaticResource TextPrimaryBrush}"
+                            Background="#1F5EE7FF"
+                            BorderBrush="#335EE7FF"
+                            BorderThickness="1"
+                            ToolTip="切换游戏内 HUD 覆盖层（独占全屏请用桌面预览）" />
+                    <Border Style="{StaticResource Chip}" Margin="0,0,12,0" Padding="10,6">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="6" Height="6" VerticalAlignment="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{StaticResource WarningBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsLive}" Value="True">
+                                                <Setter Property="Fill" Value="{StaticResource SuccessBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock Text="{Binding StatusText}"
+                                       Margin="7,0,0,0"
+                                       FontSize="10"
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+
+                    <Button Style="{StaticResource WindowIconButton}"
+                            Click="Minimize_Click"
+                            ToolTip="最小化"
+                            WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Path Data="M0,0 L12,0"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.3"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round" />
+                    </Button>
+                    <Button Style="{StaticResource CloseWindowButton}"
+                            Click="Close_Click"
+                            Margin="4,0,0,0"
+                            ToolTip="关闭"
+                            WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Path Data="M0,0 L10,10 M10,0 L0,10"
+                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              StrokeThickness="1.3"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- ================= Main ================= -->
+            <Grid Grid.Row="1" Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="206" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Sidebar -->
+                <Grid Grid.Column="0" Margin="0,4,16,4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <ScrollViewer Grid.Row="1"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  PanningMode="VerticalOnly">
+                    <StackPanel>
+                        <TextBlock Text="工作台" Style="{StaticResource MonoLabel}" Margin="14,2,0,8" />
+
+                        <TextBlock Text="硬件监控 HUD" FontSize="9" Foreground="{StaticResource AccentCyanBrush}" Margin="14,4,0,4" />
+                        <ToggleButton Style="{StaticResource NavToggle}" IsChecked="True" IsHitTestVisible="False">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE80F;" FontFamily="{StaticResource IconFont}" FontSize="15"
+                                           VerticalAlignment="Center" Foreground="{StaticResource AccentCyanBrush}" />
+                                <TextBlock Grid.Column="1" Text="总览监控" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource NavToggle}" Click="Nav_Click">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="HUD 布局编辑" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource NavToggle}" Click="Nav_Click">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE8C7;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="样式配色" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource NavToggle}" Click="Nav_Click">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE9F9;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="按键 HUD" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource NavToggle}" Click="Nav_Click">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="告警设置" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+
+                        <TextBlock Text="🟩 Minecraft 工具箱" FontSize="9" Foreground="{StaticResource AccentGreenBrush}" Margin="14,10,0,4" />
+                        <ToggleButton Style="{StaticResource NavToggle}" Click="Nav_Click">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE9F9;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="Minecraft 专属" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+
+                        <TextBlock Text="🟦 其他游戏辅助" FontSize="9" Foreground="{StaticResource AccentCyanBrush}" Margin="14,10,0,4" />
+                        <ToggleButton Style="{StaticResource NavToggle}" Click="Nav_Click">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE8A5;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="预设管理" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource NavToggle}" Click="Nav_Click">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE8A5;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="网络工具" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource NavToggle}" Click="Nav_Click">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE8C7;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="游戏工具直达" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+
+                        <ToggleButton Style="{StaticResource NavToggle}" Click="Nav_Click">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE8A5;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="其他游戏辅助" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+
+                        <TextBlock Text="🟨 局域网组网隧道" FontSize="9" Foreground="{StaticResource AccentAmberBrush}" Margin="14,10,0,4" />
+                        <ToggleButton Style="{StaticResource NavToggle}" Click="Nav_Click">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE8A5;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="组网隧道" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+
+                        <TextBlock Text="🟪 插件管理中心" FontSize="9" Foreground="{StaticResource AccentVioletBrush}" Margin="14,10,0,4" />
+                        <ToggleButton Style="{StaticResource NavToggle}" Click="Nav_Click">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE9F9;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="插件中心" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+
+                        <TextBlock Text="⚙️ 全局设置" FontSize="9" Foreground="{StaticResource TextMutedBrush}" Margin="14,10,0,4" />
+                        <ToggleButton Style="{StaticResource NavToggle}" Click="Nav_Click">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE713;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="通用设置" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+                        <ToggleButton Style="{StaticResource NavToggle}" Click="Nav_Click">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE9F9;" FontFamily="{StaticResource IconFont}" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="调试日志" FontSize="12" VerticalAlignment="Center" />
+                            </Grid>
+                        </ToggleButton>
+                    </StackPanel>
+                    </ScrollViewer>
+
+                </Grid>
+
+                <!-- Content -->
+                <ScrollViewer Grid.Column="1"
+                              VerticalScrollBarVisibility="Hidden"
+                              HorizontalScrollBarVisibility="Disabled"
+                              PanningMode="VerticalOnly">
+                    <StackPanel>
+
+                        <!-- Page header -->
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="系统总览" Style="{StaticResource PageTitle}" />
+                                <TextBlock Text="只读遥测 · 1 秒刷新 · 滑动中位数过滤"
+                                           Style="{StaticResource Caption}"
+                                           Margin="1,5,0,0" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center">
+                                <Border Style="{StaticResource Chip}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="◷"
+                                                   FontFamily="{StaticResource IconFont}"
+                                                   FontSize="10"
+                                                   Foreground="{StaticResource TextMutedBrush}"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding StatusDetail}"
+                                                   Margin="6,0,0,0"
+                                                   FontFamily="{StaticResource MonoFont}"
+                                                   FontSize="9.5"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource Chip}"
+                                        Margin="8,0,0,0"
+                                        Background="#125EF2B0"
+                                        BorderBrush="#2A5EF2B0">
+                                    <TextBlock Text="READ ONLY"
+                                               FontFamily="{StaticResource MonoFont}"
+                                               FontSize="9"
+                                               Foreground="{StaticResource AccentGreenBrush}" />
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Metric cards -->
+                        <Grid Margin="0,18,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- CPU -->
+                            <Border Grid.Column="0" Style="{StaticResource GlassCard}" Height="272">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="32" Height="32" CornerRadius="10"
+                                                    Background="#1F5EE7FF"
+                                                    BorderBrush="#335EE7FF"
+                                                    BorderThickness="1">
+                                                <TextBlock Text="CPU"
+                                                           FontSize="8.5"
+                                                           FontWeight="Bold"
+                                                           Foreground="{StaticResource AccentCyanBrush}"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                            </Border>
+                                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="处理器"
+                                                           FontSize="13"
+                                                           Foreground="{StaticResource TextPrimaryBrush}" />
+                                                <TextBlock Text="{Binding CpuSourceText}"
+                                                           FontSize="9"
+                                                           Foreground="{StaticResource TextMutedBrush}" />
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <Border HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                ToolTip="{Binding CpuTempHint}">
+                                            <Border.Style>
+                                                <Style TargetType="Border" BasedOn="{StaticResource TempChip}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding CpuTempAvailable}" Value="False">
+                                                            <Setter Property="Opacity" Value="0.8" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding CpuTempText}"
+                                                       FontFamily="{StaticResource MonoFont}"
+                                                       FontSize="11">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{StaticResource AccentAmberBrush}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding CpuTempAvailable}" Value="False">
+                                                                <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Border>
+                                    </Grid>
+
+                                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16,0,0">
+                                        <TextBlock Text="{Binding CpuUsageText}" Style="{StaticResource MetricValue}" />
+                                        <TextBlock Text="%" Style="{StaticResource MetricUnit}" />
+                                    </StackPanel>
+
+                                    <local:Sparkline Grid.Row="2"
+                                                     Height="56"
+                                                     Margin="0,4,0,0"
+                                                     VerticalAlignment="Bottom"
+                                                     Values="{Binding CpuSeries}"
+                                                     Stroke="{StaticResource AccentCyanBrush}"
+                                                     Minimum="0"
+                                                     Maximum="100"
+                                                     ShowGrid="False"
+                                                     ShowFill="True" />
+
+                                    <StackPanel Grid.Row="3">
+                                        <Grid>
+                                            <TextBlock Text="实时负载" Style="{StaticResource MetricFooterLabel}" />
+                                            <TextBlock Text="{Binding CpuSourceText}"
+                                                       HorizontalAlignment="Right"
+                                                       Style="{StaticResource MetricFooterValue}" />
+                                        </Grid>
+                                        <ProgressBar Margin="0,7,0,0"
+                                                     Value="{Binding CpuUsagePercent, Mode=OneWay}"
+                                                     Style="{StaticResource GlassProgressBar}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- GPU -->
+                            <Border Grid.Column="2" Style="{StaticResource GlassCard}" Height="272">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="32" Height="32" CornerRadius="10"
+                                                    Background="#1FA78BFA"
+                                                    BorderBrush="#33A78BFA"
+                                                    BorderThickness="1">
+                                                <TextBlock Text="GPU"
+                                                           FontSize="8.5"
+                                                           FontWeight="Bold"
+                                                           Foreground="{StaticResource AccentVioletBrush}"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                            </Border>
+                                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="显卡"
+                                                           FontSize="13"
+                                                           Foreground="{StaticResource TextPrimaryBrush}" />
+                                                <TextBlock Text="{Binding GpuSourceText}"
+                                                           FontSize="9"
+                                                           Foreground="{StaticResource TextMutedBrush}" />
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <Border HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                ToolTip="GPU 温度来自 NVML 或 LibreHardwareMonitor">
+                                            <Border.Style>
+                                                <Style TargetType="Border" BasedOn="{StaticResource TempChip}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding GpuTempText}" Value="--">
+                                                            <Setter Property="Opacity" Value="0.55" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding GpuTempText}"
+                                                       FontFamily="{StaticResource MonoFont}"
+                                                       FontSize="11"
+                                                       Foreground="{StaticResource AccentAmberBrush}" />
+                                        </Border>
+                                    </Grid>
+
+                                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16,0,0">
+                                        <TextBlock Text="{Binding GpuUsageText}" Style="{StaticResource MetricValue}" />
+                                        <TextBlock Text="%" Style="{StaticResource MetricUnit}" />
+                                    </StackPanel>
+
+                                    <local:Sparkline Grid.Row="2"
+                                                     Height="56"
+                                                     Margin="0,4,0,0"
+                                                     VerticalAlignment="Bottom"
+                                                     Values="{Binding GpuSeries}"
+                                                     Stroke="{StaticResource AccentVioletBrush}"
+                                                     Minimum="0"
+                                                     Maximum="100"
+                                                     ShowGrid="False"
+                                                     ShowFill="True" />
+
+                                    <StackPanel Grid.Row="3">
+                                        <Grid>
+                                            <StackPanel>
+                                                <TextBlock Text="显存" Style="{StaticResource MetricFooterLabel}" />
+                                                <TextBlock Text="{Binding VramText}"
+                                                           Margin="0,2,0,0"
+                                                           Style="{StaticResource MetricFooterValue}" />
+                                            </StackPanel>
+                                            <StackPanel HorizontalAlignment="Right">
+                                                <TextBlock Text="GPU 风扇"
+                                                           HorizontalAlignment="Right"
+                                                           Style="{StaticResource MetricFooterLabel}" />
+                                                <TextBlock Text="{Binding GpuFanText}"
+                                                           Margin="0,2,0,0"
+                                                           HorizontalAlignment="Right"
+                                                           Style="{StaticResource MetricFooterValue}" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <ProgressBar Margin="0,8,0,0"
+                                                     Value="{Binding GpuUsagePercent, Mode=OneWay}"
+                                                     Style="{StaticResource VioletProgressBar}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Memory / fans -->
+                            <Border Grid.Column="4" Style="{StaticResource GlassCard}" Height="272">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="32" Height="32" CornerRadius="10"
+                                                    Background="#1F5EF2B0"
+                                                    BorderBrush="#335EF2B0"
+                                                    BorderThickness="1">
+                                                <TextBlock Text="RAM"
+                                                           FontSize="8"
+                                                           FontWeight="Bold"
+                                                           Foreground="{StaticResource AccentGreenBrush}"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                            </Border>
+                                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="内存"
+                                                           FontSize="13"
+                                                           Foreground="{StaticResource TextPrimaryBrush}" />
+                                                <TextBlock Text="{Binding MemorySourceText}"
+                                                           FontSize="9"
+                                                           Foreground="{StaticResource TextMutedBrush}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16,0,0">
+                                        <TextBlock Text="{Binding MemoryUsageText}" Style="{StaticResource MetricValue}" />
+                                        <TextBlock Text="%" Style="{StaticResource MetricUnit}" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,2,0,0">
+                                        <TextBlock Text="{Binding MemoryUsedText}"
+                                                   FontFamily="{StaticResource MonoFont}"
+                                                   FontSize="11"
+                                                   Foreground="{StaticResource TextSecondaryBrush}" />
+                                        <TextBlock Text="{Binding MemoryTotalText}"
+                                                   Margin="4,0,0,0"
+                                                   FontFamily="{StaticResource MonoFont}"
+                                                   FontSize="11"
+                                                   Foreground="{StaticResource TextMutedBrush}" />
+                                    </StackPanel>
+
+                                    <ProgressBar Grid.Row="3" Margin="0,10,0,0"
+                                                 Value="{Binding MemoryPercent, Mode=OneWay}"
+                                                 Style="{StaticResource GreenProgressBar}" />
+
+                                    <StackPanel Grid.Row="4" VerticalAlignment="Bottom">
+                                        <Border Style="{StaticResource Hairline}" Margin="0,10,0,8" />
+                                        <Grid Height="24">
+                                            <TextBlock Text="GPU 风扇" Style="{StaticResource SensorName}" />
+                                            <TextBlock Text="{Binding GpuFanText}"
+                                                       Style="{StaticResource SensorValue}" />
+                                        </Grid>
+                                        <Grid Height="24">
+                                            <TextBlock Text="系统风扇" Style="{StaticResource SensorName}" />
+                                            <TextBlock Text="{Binding SystemFanText}"
+                                                       Style="{StaticResource SensorValue}"
+                                                       ToolTip="{Binding SystemFanSourceText}" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <!-- Chart + sensor matrix -->
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="330" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Style="{StaticResource GlassCard}" Height="320">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="实时曲线" Style="{StaticResource SectionTitle}" />
+                                            <Border Style="{StaticResource Badge}" Margin="9,0,0,0">
+                                                <TextBlock Text="90s" FontFamily="{StaticResource MonoFont}"
+                                                           FontSize="8" Foreground="{StaticResource TextMutedBrush}" />
+                                            </Border>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <Ellipse Width="6" Height="6" Fill="{StaticResource AccentCyanBrush}" />
+                                            <TextBlock Text="CPU" Margin="6,0,14,0" FontSize="9"
+                                                       Foreground="{StaticResource TextSecondaryBrush}" />
+                                            <Ellipse Width="6" Height="6" Fill="{StaticResource AccentVioletBrush}" />
+                                            <TextBlock Text="GPU" Margin="6,0,0,0" FontSize="9"
+                                                       Foreground="{StaticResource TextSecondaryBrush}" />
+                                            <Button Content="展开" Click="OpenCharts_Click" Margin="10,0,0,0"
+                                                    Padding="8,2" FontSize="9" Cursor="Hand"
+                                                    Foreground="{StaticResource TextSecondaryBrush}"
+                                                    Background="#14FFFFFF" BorderBrush="#22FFFFFF"
+                                                    BorderThickness="1" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Grid Grid.Row="1" Margin="0,12,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="28" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid>
+                                            <TextBlock Text="100" FontFamily="{StaticResource MonoFont}" FontSize="8"
+                                                       Foreground="{StaticResource TextMutedBrush}"
+                                                       VerticalAlignment="Top" />
+                                            <TextBlock Text="50" FontFamily="{StaticResource MonoFont}" FontSize="8"
+                                                       Foreground="{StaticResource TextMutedBrush}"
+                                                       VerticalAlignment="Center" />
+                                            <TextBlock Text="0" FontFamily="{StaticResource MonoFont}" FontSize="8"
+                                                       Foreground="{StaticResource TextMutedBrush}"
+                                                       VerticalAlignment="Bottom" />
+                                        </Grid>
+                                        <local:Sparkline Grid.Column="1"
+                                                         Height="238"
+                                                         Values="{Binding CpuSeries}"
+                                                         SecondaryValues="{Binding GpuSeries}"
+                                                         Stroke="{StaticResource AccentCyanBrush}"
+                                                         SecondaryStroke="{StaticResource AccentVioletBrush}"
+                                                         Minimum="0"
+                                                         Maximum="100"
+                                                         ShowGrid="True"
+                                                         ShowFill="True"
+                                                         LineThickness="1.8" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+
+                            <Border Grid.Column="2" Style="{StaticResource GlassCard}" Height="320">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+
+                                    <Grid>
+                                        <TextBlock Text="传感器矩阵" Style="{StaticResource SectionTitle}" />
+                                        <TextBlock Text="LIVE" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                   FontFamily="{StaticResource MonoFont}" FontSize="8"
+                                                   Foreground="{StaticResource AccentGreenBrush}" />
+                                    </Grid>
+
+                                    <ItemsControl Grid.Row="1" ItemsSource="{Binding SensorRows}" Margin="0,8,0,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Height="20" ToolTip="{Binding SourceText}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="12" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Ellipse Width="4" Height="4" VerticalAlignment="Center">
+                                                        <Ellipse.Style>
+                                                            <Style TargetType="Ellipse">
+                                                                <Setter Property="Fill" Value="#3DFFFFFF" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsAvailable}" Value="True">
+                                                                        <Setter Property="Fill" Value="{StaticResource SuccessBrush}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Ellipse.Style>
+                                                    </Ellipse>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Name}"
+                                                               Style="{StaticResource SensorName}" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding ValueText}"
+                                                               Style="{StaticResource SensorValue}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- ================= Status bar ================= -->
+            <Grid Grid.Row="2" Margin="2,6,2,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding VersionText}" Style="{StaticResource MonoLabel}" />
+                    <TextBlock Text="  ·  " FontSize="9" Foreground="{StaticResource TextDisabledBrush}" />
+                    <TextBlock Text="{Binding ProviderSummary}" Style="{StaticResource MonoLabel}" />
+                    <TextBlock Text="  ·  " FontSize="9" Foreground="{StaticResource TextDisabledBrush}" />
+                    <TextBlock Text="READ-ONLY TELEMETRY"
+                               FontFamily="{StaticResource MonoFont}" FontSize="8"
+                               Foreground="{StaticResource AccentCyanBrush}" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="HudStatusText"
+                               Text="HUD · 未初始化"
+                               Style="{StaticResource MonoLabel}"
+                               ToolTip="HUD 覆盖层状态；点击顶部“强制刷新 HUD”可重建" />
+                    <TextBlock Text="  ·  " FontSize="9" Foreground="{StaticResource TextDisabledBrush}" />
+                    <TextBlock Text="{Binding NetworkStatusText}"
+                               Style="{StaticResource MonoLabel}"
+                               ToolTip="{Binding NetworkError}" />
+                    <TextBlock Text="  ·  " FontSize="9" Foreground="{StaticResource TextDisabledBrush}" />
+                    <TextBlock Text="{Binding AdminText}" Style="{StaticResource MonoLabel}" />
+                    <TextBlock Text="  ·  " FontSize="9" Foreground="{StaticResource TextDisabledBrush}" />
+                    <TextBlock Text="{Binding BackdropText}" Style="{StaticResource MonoLabel}" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

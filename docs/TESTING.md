@@ -13,7 +13,7 @@
 
 ```powershell
 dotnet restore
-dotnet build GlassMonitor.sln -c Debug
+dotnet build GlassTunnel.sln -c Debug
 ```
 
 期望：`0 个警告，0 个错误`。
@@ -21,7 +21,7 @@ dotnet build GlassMonitor.sln -c Debug
 Release：
 
 ```powershell
-dotnet build GlassMonitor.sln -c Release
+dotnet build GlassTunnel.sln -c Release
 ```
 
 ---
@@ -29,7 +29,7 @@ dotnet build GlassMonitor.sln -c Release
 ## 2. 核心逻辑自检（不需要硬件）
 
 ```powershell
-.\tools\GlassMonitor.Probe\bin\Debug\net10.0\GlassMonitor.Probe.exe --selftest
+.\tools\GlassTunnel.Probe\bin\Debug\net10.0\GlassTunnel.Probe.exe --selftest
 ```
 
 覆盖：
@@ -51,7 +51,7 @@ dotnet build GlassMonitor.sln -c Release
 ## 3. 真实硬件读取
 
 ```powershell
-.\tools\GlassMonitor.Probe\bin\Debug\net10.0\GlassMonitor.Probe.exe
+.\tools\GlassTunnel.Probe\bin\Debug\net10.0\GlassTunnel.Probe.exe
 ```
 
 检查：
@@ -69,7 +69,7 @@ nvidia-smi --query-gpu=utilization.gpu,temperature.gpu,memory.used,fan.speed --f
 ### 传感器转储
 
 ```powershell
-.\tools\GlassMonitor.Probe\bin\Debug\net10.0\GlassMonitor.Probe.exe --dump
+.\tools\GlassTunnel.Probe\bin\Debug\net10.0\GlassTunnel.Probe.exe --dump
 ```
 
 用于确认：
@@ -83,7 +83,7 @@ nvidia-smi --query-gpu=utilization.gpu,temperature.gpu,memory.used,fan.speed --f
 ## 4. 主窗口
 
 ```powershell
-Start-Process .\src\GlassMonitor.App\bin\Debug\net10.0-windows\GlassTunnel.exe -Verb RunAs
+Start-Process .\src\GlassTunnel.App\bin\Debug\net10.0-windows\GlassTunnel.exe -Verb RunAs
 ```
 
 检查清单：
@@ -140,7 +140,7 @@ Start-Process .\src\GlassMonitor.App\bin\Debug\net10.0-windows\GlassTunnel.exe -
 ## 8. 发布包测试
 
 ```powershell
-dotnet publish src\GlassMonitor.App\GlassMonitor.App.csproj `
+dotnet publish src\GlassTunnel.App\GlassTunnel.App.csproj `
   -c Release -r win-x64 --self-contained false `
   -o artifacts\GlassTunnel
 ```

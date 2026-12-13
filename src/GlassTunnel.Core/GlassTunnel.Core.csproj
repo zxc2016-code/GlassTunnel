@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>GlassTunnel.Core</RootNamespace>
+    <AssemblyName>GlassTunnel.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 【新增】磁盘实时读写速度使用 WMI Win32_PerfFormattedData_PerfDisk_LogicalDisk。 -->
+    <PackageReference Include="System.Management" Version="10.0.2" />
+  </ItemGroup>
+
+</Project>

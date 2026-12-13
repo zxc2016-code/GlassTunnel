@@ -11,7 +11,7 @@
 !/CONTRIBUTING.md
 !/THIRD-PARTY-NOTICES.md
 !/.editorconfig
-!/GlassMonitor.sln
+!/GlassTunnel.sln
 !/Directory.Build.props
 !/global.json
 !/build.ps1
@@ -42,7 +42,7 @@ logs/
 settings.json
 gametime.json
 telemetry-cache.jsonl
-GlassMonitorData/
+GlassTunnelData/
 
 # 宣传片尚未正式发布，先不进公开仓库
 tools/promo/

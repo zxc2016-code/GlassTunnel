@@ -14,19 +14,22 @@
 - GlassTunnel 局域网组网（应用层星型 TCP 转发，可选 AES）。
 - 内置多分片下载器、`.gtoolplugin` 配置化插件中心、稳定性自测。
 - 预设 / 按键 HUD / 托盘 / 全局热键 / 多显示器 / 亮暗主题。
-- GitHub Actions 构建、Issue/PR 模板、发布脚本与 Inno Setup 安装包脚本。
+- GitHub Actions 构建 + `--ci` 确定性回归测试、Issue/PR 模板、发布脚本与 Inno Setup 安装包脚本。
+- 自包含便携包（`-portable.zip`，免装 .NET 运行时）。
 
 ### Changed
 
 - 默认以标准权限启动；CPU 温度 / ETW 可在设置里按需“以管理员重启”。
-- 程序名、窗口标题、数据目录、开机自启项统一为 GlassTunnel；旧配置自动迁移。
+- 程序名、窗口标题、数据目录、开机自启项、项目/命名空间/解决方案统一为 GlassTunnel；旧配置自动迁移。
 
 ### Fixed
 
-- 修复旧版 GlassMonitor 启动/保存时 `Access to the path` 崩溃。
+- 修复旧版 GlassTunnel 启动/保存时 `Access to the path` 崩溃。
 - 修复 MC 快捷目录在未安装游戏时创建假目录、日志读取未捕获异常。
 - 修复 `java.exe` 误识别、MC 服务器地址带端口时 Ping 失败。
 - 修复左侧工作台导航超出窗口后无法滚动。
+- 修复入场动画结束后 `Storyboard.Remove` 把窗口 Opacity 还原为 0，导致界面发白/半透明。
+- 玻璃背景降饱和 + 加深着色，避免桌面彩色图标透出造成文字看不清。
 
 ### Known limitations
 

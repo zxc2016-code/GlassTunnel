@@ -4,7 +4,7 @@ param(
 
 # Generate a multi-size app.ico (16/24/32/48/64/128/256) with System.Drawing.
 if ([string]::IsNullOrWhiteSpace($Output)) {
-    $Output = Join-Path $PSScriptRoot '..\src\GlassMonitor.App\Assets\app.ico'
+    $Output = Join-Path $PSScriptRoot '..\src\GlassTunnel.App\Assets\app.ico'
 }
 
 Add-Type -AssemblyName System.Drawing

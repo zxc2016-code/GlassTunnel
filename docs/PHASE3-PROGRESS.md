@@ -1,6 +1,6 @@
 # Phase 3 迭代进度（增量，持续更新）
 
-> 本轮开始按用户要求把 GlassMonitor 升级为【玩家一站式游戏工具箱】，
+> 本轮开始按用户要求把 GlassTunnel 升级为【玩家一站式游戏工具箱】，
 > 坚持只读：不超频、不调电压、不改功耗、不控风扇。全部改动为增量，不重写既有架构。
 
 ## 第 1 轮：稳定性修复 + 日志面板 + 工具链接（已完成）
@@ -38,31 +38,31 @@
 新增文件：
 
 ```text
-src/GlassMonitor.Core/Diagnostics/LogService.cs
-src/GlassMonitor.Core/Configuration/ToolLink.cs
-src/GlassMonitor.App/Windows/LogWindow.cs
-src/GlassMonitor.App/Windows/ToolLinksWindow.cs
+src/GlassTunnel.Core/Diagnostics/LogService.cs
+src/GlassTunnel.Core/Configuration/ToolLink.cs
+src/GlassTunnel.App/Windows/LogWindow.cs
+src/GlassTunnel.App/Windows/ToolLinksWindow.cs
 ```
 
 修改文件：
 
 ```text
-src/GlassMonitor.Core/Configuration/HudModels.cs       # NetworkSettings/OverlaySettings/AppSettings 新字段
-src/GlassMonitor.Core/Configuration/SettingsService.cs # 新字段 clamp + ToolLinks 归一化
-src/GlassMonitor.Core/Monitoring/NetworkMonitor.cs     # Ping 重试/保留上次值/日志回调
-src/GlassMonitor.App/Services/AppServices.cs           # 接入 LogService、网络/进程/生命周期日志
-src/GlassMonitor.App/Services/HudManager.cs            # 强制刷新、诊断、自动重试、状态事件
-src/GlassMonitor.App/ViewModels/MainViewModel.cs       # NetworkStatusText 状态栏文案
-src/GlassMonitor.App/MainWindow.xaml(.cs)              # 顶部按钮、导航、状态栏、窗口入口
-src/GlassMonitor.App/SettingsWindow.xaml               # 网络/HUD 新设置项
+src/GlassTunnel.Core/Configuration/HudModels.cs       # NetworkSettings/OverlaySettings/AppSettings 新字段
+src/GlassTunnel.Core/Configuration/SettingsService.cs # 新字段 clamp + ToolLinks 归一化
+src/GlassTunnel.Core/Monitoring/NetworkMonitor.cs     # Ping 重试/保留上次值/日志回调
+src/GlassTunnel.App/Services/AppServices.cs           # 接入 LogService、网络/进程/生命周期日志
+src/GlassTunnel.App/Services/HudManager.cs            # 强制刷新、诊断、自动重试、状态事件
+src/GlassTunnel.App/ViewModels/MainViewModel.cs       # NetworkStatusText 状态栏文案
+src/GlassTunnel.App/MainWindow.xaml(.cs)              # 顶部按钮、导航、状态栏、窗口入口
+src/GlassTunnel.App/SettingsWindow.xaml               # 网络/HUD 新设置项
 ```
 
 ### 1.4 验证方法
 
 ```powershell
-dotnet build GlassMonitor.sln -c Debug
-.\tools\GlassMonitor.Probe\bin\Debug\net10.0\GlassMonitor.Probe.exe --phase2test   # PASS 24 / FAIL 0
-.\src\GlassMonitor.App\bin\Debug\net10.0-windows\GlassTunnel.exe --no-overlay
+dotnet build GlassTunnel.sln -c Debug
+.\tools\GlassTunnel.Probe\bin\Debug\net10.0\GlassTunnel.Probe.exe --phase2test   # PASS 24 / FAIL 0
+.\src\GlassTunnel.App\bin\Debug\net10.0-windows\GlassTunnel.exe --no-overlay
 ```
 
 手动验证：
@@ -93,13 +93,13 @@ dotnet build GlassMonitor.sln -c Debug
 ### 2.2 修改位置
 
 ```text
-src/GlassMonitor.Core/Configuration/HudModels.cs      # LayoutMode/Snap 字段 + HudMetricSettings.X/Y/Locked(double?)
-src/GlassMonitor.App/Controls/MetricHudView.cs        # Free 布局渲染 + 单项拖动/吸附/重置
-src/GlassMonitor.App/Windows/HudOverlayWindow.cs      # Free 模式铺满屏幕 + 屏幕高度换算
-src/GlassMonitor.App/Windows/HudPreviewWindow.cs      # 布局编辑模式、单项拖动保存、重置、吸附
-src/GlassMonitor.App/Services/HudManager.cs           # ShowPreviewInEditMode()
-src/GlassMonitor.App/ViewModels/SettingsViewModel.cs  # 布局编辑/重置命令
-src/GlassMonitor.App/SettingsWindow.xaml              # 布局模式/吸附/编辑/重置 + 指标“锁定”列
+src/GlassTunnel.Core/Configuration/HudModels.cs      # LayoutMode/Snap 字段 + HudMetricSettings.X/Y/Locked(double?)
+src/GlassTunnel.App/Controls/MetricHudView.cs        # Free 布局渲染 + 单项拖动/吸附/重置
+src/GlassTunnel.App/Windows/HudOverlayWindow.cs      # Free 模式铺满屏幕 + 屏幕高度换算
+src/GlassTunnel.App/Windows/HudPreviewWindow.cs      # 布局编辑模式、单项拖动保存、重置、吸附
+src/GlassTunnel.App/Services/HudManager.cs           # ShowPreviewInEditMode()
+src/GlassTunnel.App/ViewModels/SettingsViewModel.cs  # 布局编辑/重置命令
+src/GlassTunnel.App/SettingsWindow.xaml              # 布局模式/吸附/编辑/重置 + 指标“锁定”列
 ```
 
 ### 2.3 验证
@@ -124,14 +124,14 @@ src/GlassMonitor.App/SettingsWindow.xaml              # 布局模式/吸附/编�
 ### 3.2 修改位置
 
 ```text
-src/GlassMonitor.Core/Configuration/HudModels.cs       # GlassStrength/TextOutline 等字段（Appearance + KeyHud）
-src/GlassMonitor.Core/Configuration/ThemePalette.cs    # 新增：配色方案目录
-src/GlassMonitor.Core/Configuration/SettingsService.cs # 新字段 clamp
-src/GlassMonitor.App/Controls/HudVisuals.cs            # GlassOpacity()/TextEffect() 辅助
-src/GlassMonitor.App/Controls/MetricHudView.cs         # 玻璃强度 + 文字描边
-src/GlassMonitor.App/Controls/KeyHudView.cs            # 玻璃强度 + 文字描边
-src/GlassMonitor.App/ViewModels/SettingsViewModel.cs   # ThemePalettes/SelectedPalette/ApplyPalette
-src/GlassMonitor.App/SettingsWindow.xaml               # “样式配色”页 + 按键 HUD 玻璃/描边
+src/GlassTunnel.Core/Configuration/HudModels.cs       # GlassStrength/TextOutline 等字段（Appearance + KeyHud）
+src/GlassTunnel.Core/Configuration/ThemePalette.cs    # 新增：配色方案目录
+src/GlassTunnel.Core/Configuration/SettingsService.cs # 新字段 clamp
+src/GlassTunnel.App/Controls/HudVisuals.cs            # GlassOpacity()/TextEffect() 辅助
+src/GlassTunnel.App/Controls/MetricHudView.cs         # 玻璃强度 + 文字描边
+src/GlassTunnel.App/Controls/KeyHudView.cs            # 玻璃强度 + 文字描边
+src/GlassTunnel.App/ViewModels/SettingsViewModel.cs   # ThemePalettes/SelectedPalette/ApplyPalette
+src/GlassTunnel.App/SettingsWindow.xaml               # “样式配色”页 + 按键 HUD 玻璃/描边
 ```
 
 ### 3.3 验证
@@ -157,13 +157,13 @@ src/GlassMonitor.App/SettingsWindow.xaml               # “样式配色”页 +
 ### 4.2 修改位置
 
 ```text
-src/GlassMonitor.Core/Configuration/HudModels.cs       # BackgroundMode/Scale/TopmostLevel 字段
-src/GlassMonitor.Core/Configuration/SettingsService.cs # 新字段 clamp + TopmostLevel 校验
-src/GlassMonitor.App/Controls/HudVisuals.cs            # HUDBackground()/ShowsBorder()
-src/GlassMonitor.App/Controls/MetricHudView.cs         # 背景模式 + 整体缩放
-src/GlassMonitor.App/Controls/KeyHudView.cs            # 背景模式 + 整体缩放
-src/GlassMonitor.App/Windows/HudOverlayWindow.cs       # SetTopmostLevel()
-src/GlassMonitor.App/SettingsWindow.xaml               # 样式/按键/系统页新控件
+src/GlassTunnel.Core/Configuration/HudModels.cs       # BackgroundMode/Scale/TopmostLevel 字段
+src/GlassTunnel.Core/Configuration/SettingsService.cs # 新字段 clamp + TopmostLevel 校验
+src/GlassTunnel.App/Controls/HudVisuals.cs            # HUDBackground()/ShowsBorder()
+src/GlassTunnel.App/Controls/MetricHudView.cs         # 背景模式 + 整体缩放
+src/GlassTunnel.App/Controls/KeyHudView.cs            # 背景模式 + 整体缩放
+src/GlassTunnel.App/Windows/HudOverlayWindow.cs       # SetTopmostLevel()
+src/GlassTunnel.App/SettingsWindow.xaml               # 样式/按键/系统页新控件
 ```
 
 ### 4.3 验证
@@ -185,8 +185,8 @@ src/GlassMonitor.App/SettingsWindow.xaml               # 样式/按键/系统页
 ### 5.2 修改位置
 
 ```text
-src/GlassMonitor.App/MainWindow.xaml       # 侧边栏 11 项 + 顶部预设下拉/布局编辑按钮
-src/GlassMonitor.App/MainWindow.xaml.cs    # Nav_Click 映射、预设下拉逻辑、布局编辑入口
+src/GlassTunnel.App/MainWindow.xaml       # 侧边栏 11 项 + 顶部预设下拉/布局编辑按钮
+src/GlassTunnel.App/MainWindow.xaml.cs    # Nav_Click 映射、预设下拉逻辑、布局编辑入口
 ```
 
 ### 5.3 验证
@@ -213,15 +213,15 @@ src/GlassMonitor.App/MainWindow.xaml.cs    # Nav_Click 映射、预设下拉逻�
 ### 6.2 修改位置
 
 ```text
-src/GlassMonitor.Core/Metrics/MetricKind.cs       # 6 个新指标
-src/GlassMonitor.Core/Metrics/MetricDefinition.cs # 分类 System/Disk
-src/GlassMonitor.Core/Metrics/MetricCatalog.cs    # 元数据
-src/GlassMonitor.Core/Metrics/MetricFormatter.cs  # 充电状态/续航格式化
-src/GlassMonitor.Core/Providers/BatteryProvider.cs  # 新增
-src/GlassMonitor.Core/Providers/DiskProvider.cs     # 新增
-src/GlassMonitor.Core/Configuration/DefaultSettings.cs # MC 基岩版进程名
-src/GlassMonitor.App/Services/AppServices.cs      # 注册 Provider
-src/GlassMonitor.App/ViewModels/MainViewModel.cs  # 传感器矩阵两行
+src/GlassTunnel.Core/Metrics/MetricKind.cs       # 6 个新指标
+src/GlassTunnel.Core/Metrics/MetricDefinition.cs # 分类 System/Disk
+src/GlassTunnel.Core/Metrics/MetricCatalog.cs    # 元数据
+src/GlassTunnel.Core/Metrics/MetricFormatter.cs  # 充电状态/续航格式化
+src/GlassTunnel.Core/Providers/BatteryProvider.cs  # 新增
+src/GlassTunnel.Core/Providers/DiskProvider.cs     # 新增
+src/GlassTunnel.Core/Configuration/DefaultSettings.cs # MC 基岩版进程名
+src/GlassTunnel.App/Services/AppServices.cs      # 注册 Provider
+src/GlassTunnel.App/ViewModels/MainViewModel.cs  # 传感器矩阵两行
 ```
 
 ### 6.3 验证
@@ -244,14 +244,14 @@ src/GlassMonitor.App/ViewModels/MainViewModel.cs  # 传感器矩阵两行
 ### 7.2 修改位置
 
 ```text
-src/GlassMonitor.Core/Metrics/MetricKind.cs / MetricCatalog.cs / MetricFormatter.cs  # AudioVolume/AudioMuted
-src/GlassMonitor.Core/Providers/AudioProvider.cs    # 新增：CoreAudio 只读
-src/GlassMonitor.Core/Configuration/HudModels.cs    # AppSettings.SilentMode
-src/GlassMonitor.App/Services/AppServices.cs        # 注册 AudioProvider
-src/GlassMonitor.App/Services/HudManager.cs         # 静默模式隐藏 HUD
-src/GlassMonitor.App/MainWindow.xaml(.cs)           # 顶部【静默】按钮
-src/GlassMonitor.App/SettingsWindow.xaml            # “关于与版本”面板
-src/GlassMonitor.App/ViewModels/MainViewModel.cs    # 传感器矩阵“主音量”
+src/GlassTunnel.Core/Metrics/MetricKind.cs / MetricCatalog.cs / MetricFormatter.cs  # AudioVolume/AudioMuted
+src/GlassTunnel.Core/Providers/AudioProvider.cs    # 新增：CoreAudio 只读
+src/GlassTunnel.Core/Configuration/HudModels.cs    # AppSettings.SilentMode
+src/GlassTunnel.App/Services/AppServices.cs        # 注册 AudioProvider
+src/GlassTunnel.App/Services/HudManager.cs         # 静默模式隐藏 HUD
+src/GlassTunnel.App/MainWindow.xaml(.cs)           # 顶部【静默】按钮
+src/GlassTunnel.App/SettingsWindow.xaml            # “关于与版本”面板
+src/GlassTunnel.App/ViewModels/MainViewModel.cs    # 传感器矩阵“主音量”
 ```
 
 ### 7.3 验证
@@ -280,13 +280,13 @@ src/GlassMonitor.App/ViewModels/MainViewModel.cs    # 传感器矩阵“主音�
 ### 8.3 修改位置
 
 ```text
-src/GlassMonitor.Core/Configuration/HudModels.cs       # MinecraftSettings + AppSettings.Minecraft
-src/GlassMonitor.Core/Configuration/SettingsService.cs # normalize Minecraft
-src/GlassMonitor.Core/Metrics/MetricKind.cs / MetricCatalog.cs / MetricFormatter.cs  # Java 内存指标
-src/GlassMonitor.App/Services/GameProcessWatcher.cs    # CurrentWorkingSetBytes
-src/GlassMonitor.App/ViewModels/MainViewModel.cs       # Java 内存映射 + 传感器行
-src/GlassMonitor.App/Controls/MetricHudView.cs         # 干净模式关闭闪烁
-src/GlassMonitor.App/SettingsWindow.xaml               # Minecraft 专属区块
+src/GlassTunnel.Core/Configuration/HudModels.cs       # MinecraftSettings + AppSettings.Minecraft
+src/GlassTunnel.Core/Configuration/SettingsService.cs # normalize Minecraft
+src/GlassTunnel.Core/Metrics/MetricKind.cs / MetricCatalog.cs / MetricFormatter.cs  # Java 内存指标
+src/GlassTunnel.App/Services/GameProcessWatcher.cs    # CurrentWorkingSetBytes
+src/GlassTunnel.App/ViewModels/MainViewModel.cs       # Java 内存映射 + 传感器行
+src/GlassTunnel.App/Controls/MetricHudView.cs         # 干净模式关闭闪烁
+src/GlassTunnel.App/SettingsWindow.xaml               # Minecraft 专属区块
 ```
 
 ### 8.4 验证
@@ -310,14 +310,14 @@ src/GlassMonitor.App/SettingsWindow.xaml               # Minecraft 专属区块
 ### 9.2 修改位置
 
 ```text
-src/GlassMonitor.Core/Monitoring/MinecraftServerPingService.cs  # 新增
-src/GlassMonitor.Core/Configuration/HudModels.cs                # MinecraftSettings.ServerAddress/HighLatencyMs/PingIntervalSeconds
-src/GlassMonitor.Core/Configuration/SettingsService.cs          # clamp
-src/GlassMonitor.Core/Metrics/MetricKind.cs / MetricCatalog.cs / MetricFormatter.cs  # MinecraftServerPing
-src/GlassMonitor.App/Services/AppServices.cs                    # 服务接入
-src/GlassMonitor.App/ViewModels/MainViewModel.cs                # 映射 + 高延迟标志
-src/GlassMonitor.App/Controls/MetricHudView.cs                  # 高延迟变黄
-src/GlassMonitor.App/SettingsWindow.xaml                        # MC 服务器设置
+src/GlassTunnel.Core/Monitoring/MinecraftServerPingService.cs  # 新增
+src/GlassTunnel.Core/Configuration/HudModels.cs                # MinecraftSettings.ServerAddress/HighLatencyMs/PingIntervalSeconds
+src/GlassTunnel.Core/Configuration/SettingsService.cs          # clamp
+src/GlassTunnel.Core/Metrics/MetricKind.cs / MetricCatalog.cs / MetricFormatter.cs  # MinecraftServerPing
+src/GlassTunnel.App/Services/AppServices.cs                    # 服务接入
+src/GlassTunnel.App/ViewModels/MainViewModel.cs                # 映射 + 高延迟标志
+src/GlassTunnel.App/Controls/MetricHudView.cs                  # 高延迟变黄
+src/GlassTunnel.App/SettingsWindow.xaml                        # MC 服务器设置
 ```
 
 ### 9.3 验证
@@ -345,9 +345,9 @@ src/GlassMonitor.App/SettingsWindow.xaml                        # MC 服务器�
 ### 10.3 修改位置
 
 ```text
-src/GlassMonitor.Core/Configuration/HudModels.cs   # DisplayMode/BarColor/BarMax
-src/GlassMonitor.App/Controls/MetricHudView.cs     # Bar 渲染 + 更新
-src/GlassMonitor.App/SettingsWindow.xaml           # 指标 DataGrid 新列
+src/GlassTunnel.Core/Configuration/HudModels.cs   # DisplayMode/BarColor/BarMax
+src/GlassTunnel.App/Controls/MetricHudView.cs     # Bar 渲染 + 更新
+src/GlassTunnel.App/SettingsWindow.xaml           # 指标 DataGrid 新列
 ```
 
 ### 10.4 验证
@@ -368,11 +368,11 @@ src/GlassMonitor.App/SettingsWindow.xaml           # 指标 DataGrid 新列
 ### 11.2 修改位置
 
 ```text
-src/GlassMonitor.Core/Configuration/HudModels.cs        # CollapsedGroups
-src/GlassMonitor.Core/Configuration/SettingsService.cs  # normalize
-src/GlassMonitor.App/Controls/MetricHudView.cs          # 折叠渲染
-src/GlassMonitor.App/ViewModels/SettingsViewModel.cs    # CollapsedGroupsText
-src/GlassMonitor.App/SettingsWindow.xaml                # 折叠分组输入
+src/GlassTunnel.Core/Configuration/HudModels.cs        # CollapsedGroups
+src/GlassTunnel.Core/Configuration/SettingsService.cs  # normalize
+src/GlassTunnel.App/Controls/MetricHudView.cs          # 折叠渲染
+src/GlassTunnel.App/ViewModels/SettingsViewModel.cs    # CollapsedGroupsText
+src/GlassTunnel.App/SettingsWindow.xaml                # 折叠分组输入
 ```
 
 ### 11.3 验证
@@ -394,9 +394,9 @@ src/GlassMonitor.App/SettingsWindow.xaml                # 折叠分组输入
 ### 12.2 修改位置
 
 ```text
-src/GlassMonitor.Core/GlassMonitor.Core.csproj            # System.Management 10.0.2
-src/GlassMonitor.Core/Metrics/MetricKind.cs / MetricCatalog.cs / MetricFormatter.cs  # 磁盘读写速度
-src/GlassMonitor.Core/Providers/DiskProvider.cs           # WMI 速度采样
+src/GlassTunnel.Core/GlassTunnel.Core.csproj            # System.Management 10.0.2
+src/GlassTunnel.Core/Metrics/MetricKind.cs / MetricCatalog.cs / MetricFormatter.cs  # 磁盘读写速度
+src/GlassTunnel.Core/Providers/DiskProvider.cs           # WMI 速度采样
 ```
 
 ### 12.3 验证
@@ -423,12 +423,12 @@ src/GlassMonitor.Core/Providers/DiskProvider.cs           # WMI 速度采样
 ### 13.2 修改位置
 
 ```text
-src/GlassMonitor.Core/Configuration/HudModels.cs       # HotkeySettings + AppSettings.Hotkeys/HardwareRefreshMs
-src/GlassMonitor.Core/Configuration/SettingsService.cs # normalize
-src/GlassMonitor.App/Interop/HotkeyService.cs          # 新增
-src/GlassMonitor.App/MainWindow.xaml.cs                # 注册/消息分发/设置重载
-src/GlassMonitor.App/Services/AppServices.cs           # 硬件间隔改用 HardwareRefreshMs
-src/GlassMonitor.App/SettingsWindow.xaml               # 热键 + 硬件采样间隔
+src/GlassTunnel.Core/Configuration/HudModels.cs       # HotkeySettings + AppSettings.Hotkeys/HardwareRefreshMs
+src/GlassTunnel.Core/Configuration/SettingsService.cs # normalize
+src/GlassTunnel.App/Interop/HotkeyService.cs          # 新增
+src/GlassTunnel.App/MainWindow.xaml.cs                # 注册/消息分发/设置重载
+src/GlassTunnel.App/Services/AppServices.cs           # 硬件间隔改用 HardwareRefreshMs
+src/GlassTunnel.App/SettingsWindow.xaml               # 热键 + 硬件采样间隔
 ```
 
 ### 13.3 验证
@@ -449,9 +449,9 @@ src/GlassMonitor.App/SettingsWindow.xaml               # 热键 + 硬件采样�
 ### 14.2 修改位置
 
 ```text
-src/GlassMonitor.Core/Configuration/HudModels.cs       # ThemeMode
-src/GlassMonitor.Core/Configuration/SettingsService.cs # normalize
-src/GlassMonitor.App/SettingsWindow.xaml               # 主题模式选择
+src/GlassTunnel.Core/Configuration/HudModels.cs       # ThemeMode
+src/GlassTunnel.Core/Configuration/SettingsService.cs # normalize
+src/GlassTunnel.App/SettingsWindow.xaml               # 主题模式选择
 ```
 
 ### 14.3 验证

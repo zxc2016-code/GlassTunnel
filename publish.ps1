@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 Push-Location $PSScriptRoot
 
 try {
-    $app = "src\GlassMonitor.App\GlassMonitor.App.csproj"
+    $app = "src\GlassTunnel.App\GlassTunnel.App.csproj"
     $outRoot = Join-Path $PSScriptRoot "artifacts\publish"
     $framework = Join-Path $outRoot "framework"
     $portableDir = Join-Path $outRoot "portable"
@@ -17,11 +17,14 @@ try {
     New-Item -ItemType Directory -Force $framework | Out-Null
 
     Write-Host "== build framework-dependent ==" -ForegroundColor Cyan
-    dotnet build GlassMonitor.sln -c Release --no-restore -m:1 -p:MSBuildEnableWorkloadResolver=false
+    dotnet build GlassTunnel.sln -c Release --no-restore -m:1 -p:MSBuildEnableWorkloadResolver=false
     if ($LASTEXITCODE -ne 0) { throw "framework build failed" }
 
-    $bin = Join-Path $PSScriptRoot "src\GlassMonitor.App\bin\Release\net10.0-windows"
+    $bin = Join-Path $PSScriptRoot "src\GlassTunnel.App\bin\Release\net10.0-windows"
     Copy-Item (Join-Path $bin "*") $framework -Recurse -Force
+    # 不要带上 self-contained 的 win-x64 子目录，否则框架依赖包会膨胀到 70MB+
+    Remove-Item (Join-Path $framework "win-x64") -Recurse -Force -ErrorAction SilentlyContinue
+    Get-ChildItem $framework -Directory -Filter "*Data" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
 
     $zips = @(
         @{ Dir = $framework; Name = "GlassTunnel-$Version-$Runtime.zip" }

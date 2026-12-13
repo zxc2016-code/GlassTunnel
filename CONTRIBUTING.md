@@ -20,16 +20,16 @@ HUD / 监控 / 工具箱 / 联机辅助可以继续做，但必须保持“只�
 
 ```powershell
 dotnet restore
-dotnet build GlassMonitor.sln -c Debug
-dotnet run --project src/GlassMonitor.App
+dotnet build GlassTunnel.sln -c Debug
+dotnet run --project src/GlassTunnel.App
 ```
 
 ## 测试
 
 ```powershell
-tools\GlassMonitor.Probe\bin\Debug\net10.0\GlassMonitor.Probe.exe --selftest
-tools\GlassMonitor.Probe\bin\Debug\net10.0\GlassMonitor.Probe.exe --phase2test
-tools\GlassMonitor.Probe\bin\Debug\net10.0\GlassMonitor.Probe.exe --tunneltest
+tools\GlassTunnel.Probe\bin\Debug\net10.0\GlassTunnel.Probe.exe --selftest
+tools\GlassTunnel.Probe\bin\Debug\net10.0\GlassTunnel.Probe.exe --phase2test
+tools\GlassTunnel.Probe\bin\Debug\net10.0\GlassTunnel.Probe.exe --tunneltest
 ```
 
 硬件相关测试在无 GPU / 无管理员 / 沙箱环境可能部分跳过，请在 PR 里注明。

@@ -46,7 +46,7 @@
 
 ## 2. 模块职责
 
-### GlassMonitor.Core
+### GlassTunnel.Core
 
 | 文件 | 职责 |
 |---|---|
@@ -63,7 +63,7 @@
 | `SensorHub` | 合并、过滤、历史、快照 |
 | `MonitoringService` | 初始化 + 后台采样循环 + 事件 |
 
-### GlassMonitor.Providers
+### GlassTunnel.Providers
 
 | 文件 | 职责 |
 |---|---|
@@ -73,7 +73,7 @@
 | `LhmProvider.FindCpuTemperature` | 按 `Package → Tctl/Tdie → Core Max → Core` 评分选温度 |
 | `LhmProvider.FindFans` | 只在非 GPU 硬件上找风扇，避免把 GPU 风扇当系统风扇 |
 
-### GlassMonitor.App
+### GlassTunnel.App
 
 | 文件 | 职责 |
 |---|---|
@@ -84,7 +84,7 @@
 | `Sparkline` | 自绘双序列曲线，支持 NaN 断点、渐变填充、网格、光晕 |
 | `Theme.xaml` / `Controls.xaml` | 暗色玻璃设计令牌与控件模板 |
 
-### tools/GlassMonitor.Probe
+### tools/GlassTunnel.Probe
 
 - 真实硬件读取探针（和主程序共用 Provider）；
 - `--dump`：打印 LHM 枚举的硬件/传感器树；
@@ -193,7 +193,7 @@ new SensorHub(new IHardwareProvider[]
 
 ### 接入 ETW 帧率（Phase 2）
 
-- 新增 `GlassMonitor.Providers/Etw/`，实现 `IHardwareProvider` 或独立的 `IFrameSource`；
+- 新增 `GlassTunnel.Providers/Etw/`，实现 `IHardwareProvider` 或独立的 `IFrameSource`；
 - 帧率是“按进程”的，而当前 `SensorHub` 是全局的，建议为 FPS 单独建 `FrameMonitorService`，再合并进 `MonitorFrame`；
 - 不要把 ETW 会话放在 UI 线程；实时会话需要管理员权限。
 

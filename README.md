@@ -17,7 +17,8 @@
 | 蓝奏云 | <https://wwaxy.lanzoum.com/idv1S4jk2nsh>（密码 `da47`） |
 | 宣传片（B 站） | <https://www.bilibili.com/video/BV16LCkz5ETr> |
 
-- 免安装 ZIP：解压后运行 `GlassTunnel.exe`；框架依赖包需要 **.NET 10 Desktop Runtime**。
+- **框架依赖包**：约 7.5 MB，解压后运行 `GlassTunnel.exe`，需要 **.NET 10 Desktop Runtime**。
+- **自包含便携包**：约 69 MB，`-portable.zip`，免装 .NET 运行时。
 - 标准权限即可启动；CPU 温度 / ETW 帧率需要管理员，可在“设置 → 语言与权限”里一键“以管理员重启”。
 
 ---
@@ -94,11 +95,11 @@ GlassTunnel（前身 Glass Monitor）是一个面向玩家的 Windows 桌面工�
 
 ```text
 src/
-  GlassMonitor.Core/          # 指标、Provider、监控、配置、网络、插件模型
-  GlassMonitor.Providers/     # NVML / LHM / ETW
-  GlassMonitor.App/           # WPF 界面、HUD、托盘、设置
+  GlassTunnel.Core/          # 指标、Provider、监控、配置、网络、插件模型
+  GlassTunnel.Providers/     # NVML / LHM / ETW
+  GlassTunnel.App/           # WPF 界面、HUD、托盘、设置
 tools/
-  GlassMonitor.Probe/         # 控制台探针：读取/自检/ETW/隧道
+  GlassTunnel.Probe/         # 控制台探针：读取/自检/ETW/隧道
 docs/                         # 架构、兼容性、测试、Phase 记录
 ```
 
@@ -108,21 +109,21 @@ docs/                         # 架构、兼容性、测试、Phase 记录
 
 ```powershell
 dotnet restore
-dotnet build GlassMonitor.sln -c Release
-dotnet run --project src/GlassMonitor.App
+dotnet build GlassTunnel.sln -c Release
+dotnet run --project src/GlassTunnel.App
 ```
 
 发布便携版：
 
 ```powershell
 # 框架依赖（体积小，用户需装 .NET 10 Desktop Runtime）
-dotnet publish src/GlassMonitor.App -c Release -r win-x64 --self-contained false -o artifacts/GlassTunnel
+dotnet publish src/GlassTunnel.App -c Release -r win-x64 --self-contained false -o artifacts/GlassTunnel
 
 # 自包含便携版（不依赖用户装 .NET，体积大）
-dotnet publish src/GlassMonitor.App -c Release -r win-x64 --self-contained true -o artifacts/GlassTunnel-portable
+dotnet publish src/GlassTunnel.App -c Release -r win-x64 --self-contained true -o artifacts/GlassTunnel-portable
 ```
 
-也可以直接运行仓库根目录的 `publish.ps1`，会同时生成两种 ZIP、SHA256 和 Inno Setup 安装包输入目录。
+也可以直接运行仓库根目录的 `publish.ps1`（加 `-Portable` 生成自包含包），会输出 ZIP、SHA256 和 Inno Setup 安装包输入目录。
 
 > CPU 温度/风扇依赖 LibreHardwareMonitor 内核驱动，需要**管理员权限**；部分机器受 HVCI/驱动阻止列表/安全软件影响会显示 `N/A`。
 > 程序默认以标准权限启动；需要温度/ETW 时在设置里点“以管理员重启”，不会一启动就弹 UAC。
@@ -131,16 +132,16 @@ dotnet publish src/GlassMonitor.App -c Release -r win-x64 --self-contained true 
 ## 测试
 
 ```powershell
-tools/GlassMonitor.Probe/bin/Debug/net10.0/GlassMonitor.Probe.exe --selftest      # 9 项核心自检
-tools/GlassMonitor.Probe/bin/Debug/net10.0/GlassMonitor.Probe.exe --phase2test   # 24 项配置/告警/时长
-tools/GlassMonitor.Probe/bin/Debug/net10.0/GlassMonitor.Probe.exe --tunneltest   # 本机回环组网
+tools/GlassTunnel.Probe/bin/Debug/net10.0/GlassTunnel.Probe.exe --selftest      # 9 项核心自检
+tools/GlassTunnel.Probe/bin/Debug/net10.0/GlassTunnel.Probe.exe --phase2test   # 24 项配置/告警/时长
+tools/GlassTunnel.Probe/bin/Debug/net10.0/GlassTunnel.Probe.exe --tunneltest   # 本机回环组网
 ```
 
 ## 数据与隐私
 
 - 配置/时长/日志写入 `%LOCALAPPDATA%\GlassTunnel`；目录不可写时回退到程序目录 `GlassTunnelData` 或临时目录。
 - 首次启动会自动把旧 `GlassMonitor` 目录的配置迁移到 `GlassTunnel`。
-- 工程内部命名空间/项目目录仍沿用 `GlassMonitor.*`（历史工程名），不影响程序名 `GlassTunnel.exe`。
+- 工程命名空间、项目目录、解决方案均已统一为 `GlassTunnel.*`。
 - 不上传任何数据；组网隧道仅在你主动开启时建立 TCP 连接。
 - 插件为 JSON 声明式配置，不执行代码。
 
