@@ -76,6 +76,7 @@ GlassTunnel（前身 Glass Monitor）是一个面向玩家的 Windows 桌面工�
 - 关闭窗口隐藏到托盘；后台自动降采样；全局热键（官方 `RegisterHotKey`）。
 - 自动更新：GitHub Releases 检查、SHA256 校验、退出后解压覆盖并重启；可在设置里关闭启动检查。
 - 代码签名：`sign.ps1` + CI 可选步骤已就绪；证书需自行申请，详见 [SIGNING](docs/SIGNING.md)。
+- AI 助手：OpenAI 兼容接口、可选屏幕截图、逐条确认的桌面操作；Key 用 DPAPI 本机加密，详见 [AI-ASSISTANT](docs/AI-ASSISTANT.md)。
 
 ## 截图
 
@@ -181,6 +182,7 @@ A：`%LOCALAPPDATA%\GlassTunnel`；不可写时回退到程序目录 `GlassTunne
 - [x] 标准权限启动 + 按需提权
 - [x] GitHub Actions 构建、Issue/PR 模板、发布脚本与安装包脚本
 - [x] 自动更新（GitHub Releases + SHA256 校验 + 解压重启）
+- [x] AI 助手（OpenAI 兼容、屏幕截图、逐条确认的控制动作）
 - [ ] 代码签名（`sign.ps1` 与 CI 已就绪，需申请证书）
 - [ ] 云母噪点纹理、更多玻璃预设
 - [ ] GlassTunnel TCP/UDP 端口映射（见 [设计](docs/TUNNEL-PORT-MAPPING.md)）

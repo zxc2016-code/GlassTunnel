@@ -200,6 +200,16 @@
                             BorderBrush="#335EE7FF"
                             BorderThickness="1"
                             ToolTip="切换游戏内 HUD 覆盖层（独占全屏请用桌面预览）" />
+                    <Button Content="AI 助手"
+                            Click="OpenAiChat_Click"
+                            Margin="0,0,8,0"
+                            Padding="10,6"
+                            FontSize="10"
+                            Cursor="Hand"
+                            Foreground="#06121A"
+                            Background="#5EE7FF"
+                            BorderThickness="0"
+                            ToolTip="OpenAI 兼容助手，可看屏幕、逐条确认控制" />
                     <Border Style="{StaticResource Chip}" Margin="0,0,12,0" Padding="10,6">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Width="6" Height="6" VerticalAlignment="Center">

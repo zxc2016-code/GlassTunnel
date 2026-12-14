@@ -28,6 +28,7 @@ public partial class MainWindow : Window
     private PluginsWindow? _pluginsWindow;
     private SelfTestWindow? _selfTestWindow;
     private GamesWindow? _gamesWindow;
+    private AiChatWindow? _aiWindow;
     private GlassBackdrop? _glassBackdrop;
     private HotkeyService? _hotkeys;
     private bool _disposed;
@@ -443,6 +444,20 @@ public partial class MainWindow : Window
         _mcToolboxWindow.Activate();
     }
 
+    private void OpenAiChat_Click(object sender, RoutedEventArgs e)
+    {
+        if (_aiWindow is { IsVisible: true })
+        {
+            _aiWindow.Activate();
+            return;
+        }
+
+        _aiWindow = new AiChatWindow(_viewModel);
+        _aiWindow.Closed += (_, _) => _aiWindow = null;
+        _aiWindow.Show();
+        _aiWindow.Activate();
+    }
+
     private void OpenGamesWindow()
     {
         if (_gamesWindow is { IsVisible: true })
@@ -836,6 +851,7 @@ public partial class MainWindow : Window
             _pluginsWindow?.Close();
             _selfTestWindow?.Close();
             _gamesWindow?.Close();
+            _aiWindow?.Close();
             _hudManager.Dispose();
             _tray?.Dispose();
             _hotkeys?.Dispose();

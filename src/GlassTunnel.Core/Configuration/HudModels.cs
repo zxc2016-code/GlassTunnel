@@ -308,6 +308,17 @@ public sealed class HotkeySettings
     public string PauseTimer { get; set; } = string.Empty;
 }
 
+/// <summary>【AI】OpenAI 兼容接口设置。API Key 通过 DPAPI 单独保存在 ai.key。</summary>
+public sealed class AiSettings
+{
+    public bool Enabled { get; set; } = true;
+    public string BaseUrl { get; set; } = "https://api.openai.com/v1";
+    public string Model { get; set; } = "gpt-4o-mini";
+    public string SystemPrompt { get; set; } =
+        "你是 GlassTunnel（只读 Windows 游戏工具箱）的桌面助手。回答用中文，简洁。";
+    public bool AllowScreen { get; set; }
+}
+
 /// <summary>【Phase 4】插件贡献的一个动作。</summary>
 public sealed class PluginAction
 {
@@ -426,6 +437,9 @@ public sealed class AppSettings
     public bool PluginsAutoLoad { get; set; } = true;
     public bool PluginSecurityCheck { get; set; } = true;
     public string PluginDirectory { get; set; } = string.Empty;
+
+    /// <summary>【AI】OpenAI 兼容接口配置（Key 单独用 DPAPI 存储，不进 JSON）。</summary>
+    public AiSettings Ai { get; set; } = new();
 
     /// <summary>【Phase 4】启动时自动检查 GitHub 更新。</summary>
     public bool AutoCheckUpdates { get; set; } = true;

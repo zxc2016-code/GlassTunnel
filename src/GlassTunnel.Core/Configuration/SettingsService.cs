@@ -508,6 +508,19 @@ public sealed class SettingsService
         settings.McLaunchConfigs = settings.McLaunchConfigs
             .Where(config => config is not null && !string.IsNullOrWhiteSpace(config.Name))
             .ToList();
+        settings.Ai ??= new AiSettings();
+        settings.Ai.BaseUrl = string.IsNullOrWhiteSpace(settings.Ai.BaseUrl)
+            ? "https://api.openai.com/v1"
+            : settings.Ai.BaseUrl.Trim().TrimEnd('/');
+        settings.Ai.Model = string.IsNullOrWhiteSpace(settings.Ai.Model)
+            ? "gpt-4o-mini"
+            : settings.Ai.Model.Trim();
+        if (string.IsNullOrWhiteSpace(settings.Ai.SystemPrompt))
+        {
+            settings.Ai.SystemPrompt =
+                "你是 GlassTunnel（只读 Windows 游戏工具箱）的桌面助手。回答用中文，简洁。";
+        }
+
         settings.Plugins ??= new List<PluginManifest>();
         settings.Plugins = settings.Plugins
             .Where(plugin => plugin is not null && !string.IsNullOrWhiteSpace(plugin.Name))

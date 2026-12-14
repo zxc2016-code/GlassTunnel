@@ -18,6 +18,7 @@
 - 自包含便携包（`-portable.zip`，免装 .NET 运行时）。
 - 自动更新：GitHub Releases 检查、SHA256 校验、解压覆盖重启；启动时可自动检查。
 - 代码签名脚本 `sign.ps1` 与 CI 可选签名步骤（证书需自行配置）。
+- AI 助手：OpenAI 兼容对话、可选屏幕截图、Function Calling（打开链接/程序、聚焦窗口、键鼠输入），所有控制动作逐条确认；API Key 使用 DPAPI 本机加密。
 
 ### Changed
 
