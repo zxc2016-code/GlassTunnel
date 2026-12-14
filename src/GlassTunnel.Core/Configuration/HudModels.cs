@@ -427,6 +427,9 @@ public sealed class AppSettings
     public bool PluginSecurityCheck { get; set; } = true;
     public string PluginDirectory { get; set; } = string.Empty;
 
+    /// <summary>【Phase 4】启动时自动检查 GitHub 更新。</summary>
+    public bool AutoCheckUpdates { get; set; } = true;
+
     /// <summary>【Phase 4】游戏识别库开关。</summary>
     public bool GameRecognitionEnabled { get; set; } = true;
 

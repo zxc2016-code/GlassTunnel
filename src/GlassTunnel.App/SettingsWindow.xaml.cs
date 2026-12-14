@@ -15,6 +15,9 @@ public partial class SettingsWindow : Window
     private readonly MainViewModel _main;
     private readonly MetricHudView _previewMetric = new();
     private readonly KeyHudView _previewKey = new();
+    private UpdateInfo? _pendingUpdate;
+    private UpdateAsset? _pendingAsset;
+    private bool _checkingUpdate;
 
     public SettingsWindow(AppServices services, MainViewModel main, HudManager hud)
     {
@@ -33,6 +36,82 @@ public partial class SettingsWindow : Window
 
         Loaded += (_, _) => RebuildPreview();
         Closing += OnClosing;
+    }
+
+    private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
+    {
+        if (_checkingUpdate)
+        {
+            return;
+        }
+
+        _checkingUpdate = true;
+        UpdateStatusText.Text = "检查中…";
+        InstallUpdateButton.Visibility = Visibility.Collapsed;
+
+        try
+        {
+            var info = await UpdateService.CheckAsync();
+            if (info is null)
+            {
+                UpdateStatusText.Text = $"已是最新版本（{UpdateService.CurrentVersion}）";
+                return;
+            }
+
+            _pendingUpdate = info;
+            _pendingAsset = UpdateService.PickAsset(info);
+            if (_pendingAsset is null)
+            {
+                UpdateStatusText.Text = $"发现 {info.Tag}，但没有可下载的安装包";
+                return;
+            }
+
+            UpdateStatusText.Text =
+                $"发现 {info.Tag}（{_pendingAsset.Size / 1024.0 / 1024.0:F1} MB）";
+            InstallUpdateButton.Visibility = Visibility.Visible;
+        }
+        catch (Exception ex)
+        {
+            UpdateStatusText.Text = "检查失败：" + ex.Message;
+        }
+        finally
+        {
+            _checkingUpdate = false;
+        }
+    }
+
+    private async void InstallUpdate_Click(object sender, RoutedEventArgs e)
+    {
+        if (_pendingUpdate is null || _pendingAsset is null)
+        {
+            return;
+        }
+
+        var confirm = MessageBox.Show(
+            $"将下载 {_pendingUpdate.Tag}，退出当前程序，解压覆盖后自动重启。\n\n" +
+            $"{_pendingUpdate.Name}\n\n继续？",
+            "GlassTunnel 更新",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question);
+        if (confirm != MessageBoxResult.Yes)
+        {
+            return;
+        }
+
+        try
+        {
+            InstallUpdateButton.IsEnabled = false;
+            var progress = new Progress<double>(value =>
+                UpdateStatusText.Text = $"下载中 {value * 100:F0}%");
+            var path = await UpdateService.DownloadAsync(_pendingUpdate, _pendingAsset, progress);
+            UpdateStatusText.Text = "校验完成，正在重启…";
+            UpdateService.InstallAndRestart(path);
+        }
+        catch (Exception ex)
+        {
+            UpdateStatusText.Text = "更新失败：" + ex.Message;
+            InstallUpdateButton.IsEnabled = true;
+        }
     }
 
     private void RelaunchAsAdmin_Click(object sender, RoutedEventArgs e)

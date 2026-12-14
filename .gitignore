@@ -16,6 +16,7 @@
 !/global.json
 !/build.ps1
 !/publish.ps1
+!/sign.ps1
 
 !/.github/
 !/installer/

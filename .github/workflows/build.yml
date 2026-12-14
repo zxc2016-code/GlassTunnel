@@ -10,6 +10,9 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      SIGNING_PFX_BASE64: ${{ secrets.SIGNING_PFX_BASE64 }}
+      SIGNING_PFX_PASSWORD: ${{ secrets.SIGNING_PFX_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -22,6 +25,10 @@ jobs:
 
       - name: Build
         run: dotnet build GlassTunnel.sln -c Release --no-restore -m:1 -p:MSBuildEnableWorkloadResolver=false
+
+      - name: Sign binaries (optional, requires signing secret)
+        if: env.SIGNING_PFX_BASE64 != ''
+        run: ./sign.ps1 -Files src/GlassTunnel.App/bin/Release/net10.0-windows/GlassTunnel.exe,src/GlassTunnel.App/bin/Release/net10.0-windows/GlassTunnel.dll -RequireSignature
 
       - name: Deterministic CI tests
         run: tools/GlassTunnel.Probe/bin/Release/net10.0/GlassTunnel.Probe.exe --ci

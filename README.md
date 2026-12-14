@@ -74,6 +74,8 @@ GlassTunnel（前身 Glass Monitor）是一个面向玩家的 Windows 桌面工�
 - 稳定性自测：1/3/5 分钟高频刷新，采样工作集与 GC，输出内存增长报告；只测软件自身。
 - 托盘：显示/隐藏 HUD、设置、下载器、MC 工具箱、组网、插件、自测、重置 HUD、开关动画/光泽/热键、完全退出。
 - 关闭窗口隐藏到托盘；后台自动降采样；全局热键（官方 `RegisterHotKey`）。
+- 自动更新：GitHub Releases 检查、SHA256 校验、退出后解压覆盖并重启；可在设置里关闭启动检查。
+- 代码签名：`sign.ps1` + CI 可选步骤已就绪；证书需自行申请，详见 [SIGNING](docs/SIGNING.md)。
 
 ## 截图
 
@@ -178,11 +180,12 @@ A：`%LOCALAPPDATA%\GlassTunnel`；不可写时回退到程序目录 `GlassTunne
 - [x] 真实液态玻璃（桌面采样 + 高斯模糊，而非系统 Acrylic）
 - [x] 标准权限启动 + 按需提权
 - [x] GitHub Actions 构建、Issue/PR 模板、发布脚本与安装包脚本
+- [x] 自动更新（GitHub Releases + SHA256 校验 + 解压重启）
+- [ ] 代码签名（`sign.ps1` 与 CI 已就绪，需申请证书）
 - [ ] 云母噪点纹理、更多玻璃预设
-- [ ] GlassTunnel TCP/UDP 转发规则与拓扑视图
-- [ ] 插件脚本沙箱（进程级）
+- [ ] GlassTunnel TCP/UDP 端口映射（见 [设计](docs/TUNNEL-PORT-MAPPING.md)）
+- [ ] 插件规则 DSL / 进程级脚本沙箱（见 [边界说明](docs/PLUGIN-SANDBOX.md)）
 - [ ] 更多游戏识别库与本地化
-- [ ] 自动更新与代码签名
 
 ## 贡献
 

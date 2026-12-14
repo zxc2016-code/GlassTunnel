@@ -16,6 +16,8 @@
 - 预设 / 按键 HUD / 托盘 / 全局热键 / 多显示器 / 亮暗主题。
 - GitHub Actions 构建 + `--ci` 确定性回归测试、Issue/PR 模板、发布脚本与 Inno Setup 安装包脚本。
 - 自包含便携包（`-portable.zip`，免装 .NET 运行时）。
+- 自动更新：GitHub Releases 检查、SHA256 校验、解压覆盖重启；启动时可自动检查。
+- 代码签名脚本 `sign.ps1` 与 CI 可选签名步骤（证书需自行配置）。
 
 ### Changed
 

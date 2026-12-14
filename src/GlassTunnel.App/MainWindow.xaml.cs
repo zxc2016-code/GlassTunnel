@@ -174,6 +174,8 @@ public partial class MainWindow : Window
                 _hudManager.ShowPreview();
             }
 
+            _ = CheckUpdatesOnStartupAsync();
+
             if (args.Any(arg => string.Equals(arg, "--charts", StringComparison.OrdinalIgnoreCase)))
             {
                 OpenCharts();
@@ -625,6 +627,27 @@ public partial class MainWindow : Window
     }
 
     /// <summary>【Phase 4】启动入场动画：淡入 + 从下方轻微滑入，结束后释放临时变换。</summary>
+    private async Task CheckUpdatesOnStartupAsync()
+    {
+        if (!_viewModel.Settings.AutoCheckUpdates)
+        {
+            return;
+        }
+
+        try
+        {
+            var info = await UpdateService.CheckAsync();
+            if (info is not null)
+            {
+                _tray?.ShowBalloon("发现新版本", $"{info.Tag} 可在 设置 → 关于与版本 中更新。");
+            }
+        }
+        catch
+        {
+            // 无网络 / 代理环境静默失败，不打扰用户。
+        }
+    }
+
     private void PlayEntryAnimation()
     {
         try
