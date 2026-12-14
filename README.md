@@ -4,7 +4,7 @@
 > **只读 Windows 游戏工具箱**：液态玻璃硬件监控 HUD、Minecraft 工具箱、局域网组网、下载器、插件系统。
 > A read-only Windows game toolbox — hardware HUD, Minecraft tools, LAN tunneling, downloader and plugins.
 
-图片出现问题
+![总览](docs/images/overview.jpg)
 
 > **只读声明**：本项目不包含、也不会加入超频、电压修改、功耗墙、风扇强制调速等硬件写入功能。
 > 所有监控调用 NVML / LibreHardwareMonitor / Win32 / ETW 的**读取**接口；不做游戏作弊、内存修改、网络攻击或破解。
