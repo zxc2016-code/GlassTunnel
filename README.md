@@ -14,7 +14,7 @@
 | 渠道 | 链接 |
 |---|---|
 | GitHub Release | <https://github.com/zxc2016-code/GlassTunnel/releases> |
-| 蓝奏云 | <https://wwaxy.lanzoum.com/idv1S4jk2nsh>（密码 `da47`） |
+| 蓝奏云 | <https://wwaxy.lanzoum.com/b01jtmqgaf>（密码 `f8qf`） |
 | 宣传片（B 站） | <https://www.bilibili.com/video/BV16LCkz5ETr> |
 
 - **框架依赖包**：约 7.5 MB，解压后运行 `GlassTunnel.exe`，需要 **.NET 10 Desktop Runtime**。
