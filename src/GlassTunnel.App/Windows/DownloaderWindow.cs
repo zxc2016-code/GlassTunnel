@@ -1,5 +1,6 @@
 using System.IO;
 using System.Windows;
+using GlassTunnel.App.Services;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -67,6 +68,7 @@ public sealed class DownloaderWindow : Window
         Grid.SetRow(body, 1);
         root.Children.Add(body);
         Content = root;
+        GlassWindow.Apply(this);
 
         _downloader.Updated += OnUpdated;
         _downloader.Completed += task => Dispatcher.BeginInvoke(new Action(() =>

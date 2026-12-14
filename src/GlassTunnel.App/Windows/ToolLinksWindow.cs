@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Windows;
+using GlassTunnel.App.Services;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -78,6 +79,7 @@ public sealed class ToolLinksWindow : Window
         root.Children.Add(scroll);
 
         Content = root;
+        GlassWindow.Apply(this);
         Loaded += (_, _) => Rebuild();
     }
 

@@ -9,18 +9,14 @@
         WindowStyle="None"
         ResizeMode="CanResize"
         Topmost="True"
-        AllowsTransparency="False"
-        Background="#FF070B12"
+        AllowsTransparency="True"
+        Background="Transparent"
         WindowStartupLocation="CenterOwner"
         UseLayoutRounding="True"
         TextOptions.TextFormattingMode="Display"
         TextOptions.TextRenderingMode="Grayscale"
         PreviewMouseUp="OnPreviewInput"
         PreviewKeyUp="OnPreviewInput">
-
-    <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
-    </WindowChrome.WindowChrome>
 
     <Window.Resources>
         <Style x:Key="SettingsSection" TargetType="Border">
@@ -231,7 +227,17 @@
         </Style>
     </Window.Resources>
 
-    <Grid Margin="16,12,16,10" Background="#FF070B12">
+    <Grid x:Name="SettingsGlassRoot">
+        <Image x:Name="SettingsGlassImage"
+               Stretch="UniformToFill"
+               IsHitTestVisible="False"
+               Opacity="0.95" />
+        <Border CornerRadius="18"
+                Background="#D2070B12"
+                BorderBrush="#28FFFFFF"
+                BorderThickness="1"
+                IsHitTestVisible="False" />
+        <Grid Margin="16,12,16,10" Background="Transparent">
         <Grid.RowDefinitions>
             <RowDefinition Height="44" />
             <RowDefinition Height="*" />
@@ -1154,6 +1160,7 @@
         <Grid Grid.Row="2">
             <TextBlock Text="{Binding StatusMessage}" FontSize="10" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
             <TextBlock Text="修改后请点击右上角“保存并应用”" FontSize="9" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+        </Grid>
         </Grid>
     </Grid>
 </Window>

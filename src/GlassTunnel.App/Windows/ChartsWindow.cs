@@ -1,4 +1,5 @@
 using System.Windows;
+using GlassTunnel.App.Services;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -104,6 +105,7 @@ public sealed class ChartsWindow : Window
         root.Children.Add(scroll);
 
         Content = root;
+        GlassWindow.Apply(this);
         _timer = new DispatcherTimer();
         _timer.Tick += (_, _) => UpdateValues();
         _viewModel.TelemetryUpdated += OnTelemetryUpdated;

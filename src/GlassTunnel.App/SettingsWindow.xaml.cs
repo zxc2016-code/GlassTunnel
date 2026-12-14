@@ -1,8 +1,10 @@
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Threading;
 using GlassTunnel.App.Controls;
+using GlassTunnel.App.Interop;
 using GlassTunnel.App.Services;
 using GlassTunnel.App.ViewModels;
 using GlassTunnel.Core.Configuration;
@@ -15,6 +17,7 @@ public partial class SettingsWindow : Window
     private readonly MainViewModel _main;
     private readonly MetricHudView _previewMetric = new();
     private readonly KeyHudView _previewKey = new();
+    private GlassBackdrop? _glassBackdrop;
     private UpdateInfo? _pendingUpdate;
     private UpdateAsset? _pendingAsset;
     private bool _checkingUpdate;
@@ -22,6 +25,14 @@ public partial class SettingsWindow : Window
     public SettingsWindow(AppServices services, MainViewModel main, HudManager hud)
     {
         InitializeComponent();
+
+        SourceInitialized += (_, _) =>
+            WindowEffects.Apply(new WindowInteropHelper(this).Handle);
+        Loaded += (_, _) =>
+        {
+            _glassBackdrop ??= new GlassBackdrop(this, SettingsGlassImage);
+            _glassBackdrop.Refresh();
+        };
 
         _main = main;
         _viewModel = new SettingsViewModel(services, main, hud);

@@ -452,10 +452,17 @@ public partial class MainWindow : Window
             return;
         }
 
-        _aiWindow = new AiChatWindow(_viewModel);
-        _aiWindow.Closed += (_, _) => _aiWindow = null;
-        _aiWindow.Show();
-        _aiWindow.Activate();
+        try
+        {
+            _aiWindow = new AiChatWindow(_viewModel);
+            _aiWindow.Closed += (_, _) => _aiWindow = null;
+            _aiWindow.Show();
+            _aiWindow.Activate();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.ToString(), "AI 窗口创建失败", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     private void OpenGamesWindow()

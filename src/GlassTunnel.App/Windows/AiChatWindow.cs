@@ -157,6 +157,7 @@ public sealed class AiChatWindow : Window
         Grid.SetRow(body, 1);
         root.Children.Add(body);
         Content = root;
+        GlassWindow.Apply(this);
 
         if (_ai.HasKey)
         {

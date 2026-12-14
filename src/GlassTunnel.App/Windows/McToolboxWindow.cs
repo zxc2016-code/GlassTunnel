@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
+using GlassTunnel.App.Services;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -62,6 +63,7 @@ public sealed class McToolboxWindow : Window
         Grid.SetRow(body, 1);
         root.Children.Add(body);
         Content = root;
+        GlassWindow.Apply(this);
 
         Loaded += (_, _) =>
         {

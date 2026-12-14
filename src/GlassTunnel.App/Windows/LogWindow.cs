@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Windows;
+using GlassTunnel.App.Services;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
@@ -63,6 +64,7 @@ public sealed class LogWindow : Window
         root.Children.Add(_list);
 
         Content = root;
+        GlassWindow.Apply(this);
 
         // 初始加载已有日志，再订阅增量。
         foreach (var entry in _log.Entries())
